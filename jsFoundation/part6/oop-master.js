@@ -159,3 +159,168 @@ class Employee {
 let emp = new Employee("Alice", -50000);
 console.log(emp._salary);
 emp.salary = 60000;
+
+
+
+
+
+/*
+Classes, Objects, and Inheritance
+Task 1: Class Inheritance
+
+Create a class Vehicle with properties make and model, and a method getDetails() that returns a string "Make: [make], Model: [model]". 
+Create a subclass Car that extends Vehicle and adds a method startEngine() that returns "Engine started".
+
+
+
+Task 2: Method Overriding in Inheritance
+
+Extend the Vehicle class from the previous task to include a method move() 
+that returns "The vehicle is moving". Then, override the move() method in the Car class to return "The car is driving"
+*/
+
+class Vehicle {
+  constructor(make, model) {
+    this.make = make;
+    this.model = model;
+  }
+
+  getDetails() {
+    return `Make: ${this.make}, Model: ${this.model}`;
+  }
+
+  move() {
+    return "The vehicle is moving";
+  }
+}
+
+class Car extends Vehicle {
+  startEngine() {
+    return "Engine started";
+  }
+
+  move() {
+    return "The car is driving";
+  }
+}
+
+/*
+Task 3: Static Methods in Classes
+
+Add a static method isVehicle(obj) to the Vehicle class that checks if a given object is an instance of Vehicle. 
+The method should return true if the object is a Vehicle or a subclass of Vehicle, and false otherwise.
+*/
+
+class Vehicle {
+    
+    static isVehicle = false
+  constructor(make, model) {
+    this.make = make;
+    this.model = model;
+  }
+
+  getDetails() {
+    return `Make: ${this.make}, Model: ${this.model}`;
+  }
+
+  move() {
+    return "The vehicle is moving";
+  }
+  // Static 
+  static isVehicle(obj){
+      return obj instanceof Vehicle;
+  }
+}
+
+class Car extends Vehicle {
+  startEngine() {
+    return "Engine started";
+  }
+
+  move() {
+    return "The car is driving";
+  }
+}
+
+
+
+
+/*
+Encapsulation, Polymorphism, Abstraction, and Getters/Setters
+Task 1: Encapsulation Using Getters and Setters
+
+Create a class BankAccount with a private property _balance. Add methods deposit(amount) and withdraw(amount). 
+Use getters and setters to access and modify the _balance while ensuring the balance never goes negative.
+
+
+
+Task 2: Polymorphism with Method Overriding
+
+Create a class Shape with a method area() that returns 0. Create two subclasses Circle and Rectangle that override the area() 
+method to calculate the area of a circle and a rectangle, respectively.
+
+
+*/
+class BankAccount {
+  constructor(balance = 0) {
+    this.balance = balance;   // setter chalega (validation yahin se)
+  }
+
+  get balance() {
+    return this._balance;
+  }
+
+  set balance(value) {
+    if (typeof value !== "number" || isNaN(value) || value < 0) {
+      throw new Error("Balance cannot be negative");
+    }
+    this._balance = value;
+  }
+
+  deposit(amount) {
+    if (typeof amount !== "number" || isNaN(amount) || amount <= 0) {
+      throw new Error("Deposit amount must be positive");
+    }
+    this.balance = this.balance + amount;
+    return this.balance;
+  }
+
+  withdraw(amount) {
+    if (typeof amount !== "number" || isNaN(amount) || amount <= 0) {
+      throw new Error("Withdraw amount must be positive");
+    }
+    if (amount > this.balance) {
+      throw new Error("Insufficient funds");
+    }
+    this.balance = this.balance - amount;
+    return this.balance;
+  }
+}
+
+// Task 2
+class Shape {
+    area(){
+        return 0
+    }
+}
+
+class Circle extends Shape {
+    constructor(radius){
+        super()
+        this.radius = radius;
+    }
+    area(){
+        return Math.PI * (this.radius) ** 2
+    }
+}
+
+class Rectangle extends Shape{
+    constructor(height, width){
+        super()
+        this.height = height
+        this.width = width
+    }
+    area(){
+        return this.height * this.width
+    }
+}
