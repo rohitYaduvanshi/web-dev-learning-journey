@@ -1,0 +1,225 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║          JAVASCRIPT - DATATYPES & VARIABLES  (Part 1 Revision)             ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Yeh file padh ke ek hi baar mein sab kuch revise kar lo! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 1: VARIABLES (let, const, var)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  Variable = ek naam wala box jisme hum data store karte hain.
+  JavaScript mein 3 tarike se variable banate hain: let, const, var
+
+─────────────────────────────────────────────────────────────────────────────
+1) LET
+─────────────────────────────────────────────────────────────────────────────
+  - let se banaya variable CHANGE ho sakta hai (reassign)
+  - Block scoped hai (sirf us {} ke andar accessible hai jahan define kiya)
+
+  SYNTAX:
+    let variableName = value;
+
+  EXAMPLE (tere code se):
+    let gameName = "spiderman";
+    gameName = "batman";       // ✅ WORKS - let ko reassign kar sakte hain
+    console.log(gameName);    // Output: batman
+
+  REAL LIFE ANALOGY:
+    let = pencil se likha hua naam → mitao aur dobara likho
+
+─────────────────────────────────────────────────────────────────────────────
+2) CONST
+─────────────────────────────────────────────────────────────────────────────
+  - const se banaya variable CHANGE NAHI ho sakta (reassign nahi kar sakte)
+  - Ek baar value deni hi padegi, declare karte waqt
+
+  SYNTAX:
+    const variableName = value;
+
+  EXAMPLE (tere code se):
+    const username = "hiteshdotcom";
+    username = "hitesh";   // ❌ ERROR! const ko reassign NAHI kar sakte!
+
+  REAL LIFE ANALOGY:
+    const = pen se likha hua naam → ek baar likha to hamesha ke liye
+
+─────────────────────────────────────────────────────────────────────────────
+3) VAR (PURANA TARIKA - avoid karo!)
+─────────────────────────────────────────────────────────────────────────────
+  - var function scoped hai (block scope nahi)
+  - Modern JS mein var ka use avoid karo
+  - let aur const better hain
+
+  EXAMPLE:
+    var score = 102;   // purana style, let use karo instead
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 2: DATA TYPES (7 Primitive + Non-Primitive)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+JavaScript mein DATA TYPES do categories mein hain:
+  1. PRIMITIVE (simple, direct value store karta hai)
+  2. NON-PRIMITIVE (complex, reference store karta hai)
+
+─────────────────────────────────────────────────────────────────────────────
+PRIMITIVE DATA TYPES (7 types)
+─────────────────────────────────────────────────────────────────────────────
+
+1) NUMBER
+   - Integers aur decimals dono
+   - Example: let score = 102;   let price = 9.99;
+   - Special values: Infinity, -Infinity, NaN (Not a Number)
+
+2) STRING
+   - Text data, quotes mein likhte hain (' ' ya " " ya ` `)
+   - Example: let name = "chaicode.com";
+   - BACKTICK (template literal) → ek modern way, expressions embed kar sako
+     let greetMessage = `Hello ${username} !`;  // ${ } se variable embed karo
+     let demoOne = `Value is ${2 * 2}`;          // math bhi ho sakti hai
+
+3) BOOLEAN
+   - Sirf 2 values: true ya false
+   - Example: let isLoggedin = false;
+
+4) UNDEFINED
+   - Jab variable declare ho par value nahi di
+   - Example: let lastname = undefined;
+   - Ya sirf: let x;   (automatically undefined ho jata hai)
+
+5) NULL
+   - Intentional empty / kuch nahi
+   - Example: let firstname = null;
+   - NOTE: typeof null === "object"  → yeh JS ka ek bug hai! Dhyan rakho.
+
+6) BIGINT
+   - Bahut bade numbers ke liye (Number safe limit ke baad)
+   - Example: let bigNum = 9007199254740991n;  // 'n' at the end
+
+7) SYMBOL
+   - Unique identifier banata hai, hamesha alag hota hai
+   - Example:
+     let sm1 = Symbol("hitesh");
+     let sm2 = Symbol("hitesh");
+     console.log(sm1 === sm2);  // FALSE! Dono alag hain despite same string
+
+─────────────────────────────────────────────────────────────────────────────
+NON-PRIMITIVE (Reference Types)
+─────────────────────────────────────────────────────────────────────────────
+
+1) OBJECT
+   - Key-value pairs store karta hai
+   - Example:
+     let user = { firstname: "hitesh", lastname: "choudhary" };
+     // Access: user.firstname  ya  user["firstname"]
+     // Object keys jinka naam special ho:
+     const username = { "first name": "hitesh" };  // access: username["first name"]
+
+2) ARRAY
+   - Ordered list of values
+   - Example:
+     let teaTypes = ["lemon tea", "orange tea", "oolong tea"];
+     teaTypes[0]  → "lemon tea"  (index 0 se start hota hai)
+
+3) DATE
+   - Date aur time store karna
+   - Example:
+     let today = new Date();
+     today.getDate();  // current date number
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 3: typeof OPERATOR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+typeof batata hai ki variable ka type kya hai:
+
+  typeof 42          → "number"
+  typeof "hello"     → "string"
+  typeof true        → "boolean"
+  typeof undefined   → "undefined"
+  typeof null        → "object"   ← ⚠️ BUG! null object nahi hai
+  typeof Symbol()    → "symbol"
+  typeof {}          → "object"
+  typeof []          → "object"   ← array bhi object hi hai
+  typeof function(){} → "function"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 4: TYPE CONVERSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ek type ko dusre mein convert karna:
+
+  Number("42")     → 42        ✅ string to number
+  Number("2abc")   → NaN       ❌ invalid string
+  Number(null)     → 0         ✅
+  Number(undefined)→ NaN       ❌
+  Number(true)     → 1         ✅
+  Number(false)    → 0         ✅
+
+  String(42)       → "42"
+  Boolean(0)       → false
+  Boolean("")      → false
+  Boolean(null)    → false
+  Boolean(undefined)→ false
+  Boolean(1)       → true
+  Boolean("hello") → true
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 5: CONSOLE METHODS (Printing)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tere code se (printing.js):
+
+  console.log("Hello");                    // Normal print, new line ke saath
+  process.stdout.write("chai");            // Print WITHOUT new line
+  process.stdout.write("chai");            // Dono ek line mein aayenge: chaichai
+  console.table({ city: "Jaipur" });       // Tabular format mein dikhata hai
+  console.warn({ city: "Jaipur" });        // Yellow warning message
+  console.error("something went wrong");   // Red error message
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 QUICK CHEAT SHEET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+| Concept      | Example                        | Key Point                    |
+|--------------|--------------------------------|------------------------------|
+| let          | let x = 5; x = 10;            | Reassign ho sakta hai        |
+| const        | const PI = 3.14;              | Reassign NAHI ho sakta       |
+| var          | var old = "avoid";            | Old, block scope nahi        |
+| Number       | let n = 42;                   | Integer/decimal              |
+| String       | let s = "hello";              | Text                         |
+| Boolean      | let b = true;                 | Only true/false              |
+| null         | let x = null;                 | Intentionally empty          |
+| undefined    | let y;                        | No value assigned            |
+| Symbol       | let s = Symbol("id");         | Always unique                |
+| Object       | let obj = {key: "value"};     | Key-value store              |
+| Array        | let arr = [1, 2, 3];          | Ordered list                 |
+| Template Lit | `Hello ${name}!`              | Embed variables in string    |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  JO TUNE MISS KIYA HOGA - IMPORTANT GAPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) NEW Number() vs literal number:
+   let balance = 120;              // primitive number, typeof = "number"
+   let anotherBalance = new Number(120);  // object, typeof = "object"
+   → Hamesha primitive use karo, new Number() avoid karo!
+
+2) COERCION (automatic type change):
+   console.log("5" + 3);   // "53" (number becomes string - concatenation)
+   console.log("5" - 3);   // 2   (string becomes number - subtraction)
+   → JS automatically type convert kar deta hai kabhi kabhi!
+
+3) STRICT EQUALITY (===) vs LOOSE (==):
+   == value compare karta hai (type convert karke)
+   === value AUR type dono compare karta hai
+   → HAMESHA === use karo!
+   "5" == 5    → true  (type convert hua)
+   "5" === 5   → false (type alag hai)
+
+4) NaN check karna:
+   isNaN("hello")  → true
+   isNaN(42)       → false
+   → typeof NaN === "number"  ← weird but true!

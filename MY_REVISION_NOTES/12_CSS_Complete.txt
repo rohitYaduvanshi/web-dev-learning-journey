@@ -1,0 +1,357 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║       CSS - Complete Revision (Selectors, Box Model, Flexbox, Grid)       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Yeh file padh ke ek hi baar mein sab kuch revise kar lo! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 1: CSS SELECTORS (selectors.html se)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION: Selector batata hai ki CSS kis element par apply hogi
+
+─────────────────────────────────────────────────────────────────────────────
+1) UNIVERSAL SELECTOR (*)
+─────────────────────────────────────────────────────────────────────────────
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;    /* Reset! Poore page mein sab */
+  }
+  → SAARE elements select karta hai
+
+─────────────────────────────────────────────────────────────────────────────
+2) TYPE SELECTOR (Element name)
+─────────────────────────────────────────────────────────────────────────────
+  p { font-size: 16px; }      → Saare <p> tags
+  h1 { color: orange; }       → Saare <h1> tags
+  div { background: white; }  → Saare <div> tags
+
+─────────────────────────────────────────────────────────────────────────────
+3) CLASS SELECTOR (.)
+─────────────────────────────────────────────────────────────────────────────
+  .highlight { background-color: #21a2c9; }
+  <p class="highlight">This has highlight class</p>
+  → HTML mein class attribute, CSS mein . lagao
+  → Ek element pe multiple classes ho sakti hain
+
+─────────────────────────────────────────────────────────────────────────────
+4) ID SELECTOR (#)
+─────────────────────────────────────────────────────────────────────────────
+  #header { background-color: #860303; }
+  <header id="header">...</header>
+  → HTML mein id attribute, CSS mein # lagao
+  → ID unique hoti hai (ek page pe ek hi element ka yeh ID ho)
+  → Class se zyada specific hai!
+
+─────────────────────────────────────────────────────────────────────────────
+5) ATTRIBUTE SELECTOR []
+─────────────────────────────────────────────────────────────────────────────
+  input[type="text"] { border: 2px solid blue; }
+  → Sirf text type inputs target karo
+  → <input type="text"> → Apply hoga
+  → <input type="email"> → Apply nahi hoga
+
+─────────────────────────────────────────────────────────────────────────────
+6) DESCENDANT SELECTOR (space)
+─────────────────────────────────────────────────────────────────────────────
+  article p { font-style: italic; }
+  → article ke ANDAR koi bhi p (direct ya indirect)
+  <article>
+    <p>✅ Apply hoga</p>
+    <div><p>✅ Apply hoga (indirect descendant bhi)</p></div>
+  </article>
+
+─────────────────────────────────────────────────────────────────────────────
+7) CHILD SELECTOR (>)
+─────────────────────────────────────────────────────────────────────────────
+  div > p { background: red; }
+  → div ka DIRECT child p sirf
+  <div>
+    <p>✅ Direct child - Apply hoga</p>
+    <section><p>❌ Indirect - Apply nahi hoga</p></section>
+  </div>
+
+─────────────────────────────────────────────────────────────────────────────
+8) ADJACENT SIBLING (+)
+─────────────────────────────────────────────────────────────────────────────
+  h1 + p { font-weight: bold; }
+  → h1 ke TURANT BAAD wala p
+  <h1>Heading</h1>
+  <p>✅ Apply hoga - directly after h1</p>
+  <p>❌ Apply nahi hoga - second p</p>
+
+─────────────────────────────────────────────────────────────────────────────
+9) GENERAL SIBLING (~)
+─────────────────────────────────────────────────────────────────────────────
+  h2 ~ p { color: red; }
+  → h2 ke BAAD ke SAARE siblings p elements
+  <h2>Sub</h2>
+  <p>✅ Apply</p>
+  <div>Something</div>
+  <p>✅ Apply (baad mein bhi)</p>
+
+─────────────────────────────────────────────────────────────────────────────
+10) PSEUDO-CLASS (:hover, :focus, etc.)
+─────────────────────────────────────────────────────────────────────────────
+  a:hover { background: green; }     → mouse hover par
+  input:focus { border: blue; }      → input focus par
+  li:first-child { color: red; }     → pehla child
+  li:last-child { color: blue; }     → aakhri child
+  li:nth-child(2) { color: green; }  → doosra child
+
+─────────────────────────────────────────────────────────────────────────────
+11) PSEUDO-ELEMENT (:: double colon)
+─────────────────────────────────────────────────────────────────────────────
+  p::first-letter { font-size: 30px; }   → pehla letter
+  p::first-line { font-weight: bold; }   → pehli line
+  div::before { content: "→ "; }         → content se pehle
+  div::after { content: " ←"; }          → content ke baad
+
+─────────────────────────────────────────────────────────────────────────────
+12) GROUPING SELECTOR (,)
+─────────────────────────────────────────────────────────────────────────────
+  h1, h2, h3 { color: orange; }
+  → Multiple selectors ko ek saath target karo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 2: BOX MODEL (boxmodel.html se)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION: Har HTML element ek box hai jisme 4 layers hoti hain
+
+  ┌─────────────────────────────┐  ← MARGIN (space outside border)
+  │  ┌───────────────────────┐  │
+  │  │  ╔═══════════════╗   │  │  ← BORDER
+  │  │  ║  ┌─────────┐  ║   │  │
+  │  │  ║  │ CONTENT │  ║   │  │  ← CONTENT
+  │  │  ║  └─────────┘  ║   │  │
+  │  │  ║    PADDING    ║   │  │  ← PADDING (space inside border)
+  │  │  ╚═══════════════╝   │  │
+  │  └───────────────────────┘  │
+  └─────────────────────────────┘
+
+TERE CODE SE:
+  .box-model-demo {
+    width: 300px;
+    height: 200px;
+    padding: 20px;      ← content ke andar space
+    border: 5px solid #333;
+    margin: 30px;       ← box ke bahar space
+    background-color: #f0f0f0;
+  }
+
+CONTENT-BOX vs BORDER-BOX (VERY IMPORTANT!):
+
+  content-box (default):
+  → width/height sirf content ka
+  → Total size = width + padding + border
+  → width: 300px + padding: 20px*2 + border: 5px*2 = 350px TOTAL!
+
+  border-box (recommended!):
+  → width/height mein padding aur border bhi include
+  → width: 300px → yeh hi TOTAL SIZE rahega
+  → Content automatically chhota ho jaata hai
+
+  BEST PRACTICE:
+  * { box-sizing: border-box; }   ← Hamesha yeh lagao!
+
+DISPLAY PROPERTY:
+  block   → Full width, new line par
+  inline  → Sirf content width, same line par, NO width/height
+  inline-block → Same line par, width/height set kar sakte hain
+  none    → Completely hide
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 3: FLEXBOX (flexbox.html se)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION: 1D layout system (ek direction mein items arrange karo)
+
+ACTIVATE: Parent pe display: flex lagao
+
+  .flex-container { display: flex; }   ← Parent (Flex Container)
+  .circle { ... }                       ← Children (Flex Items)
+
+─────────────────────────────────────────────────────────────────────────────
+CONTAINER PROPERTIES (Parent pe lagao):
+─────────────────────────────────────────────────────────────────────────────
+
+FLEX-DIRECTION (kaunsi direction):
+  flex-direction: row          ← default, left to right (→)
+  flex-direction: row-reverse  ← right to left (←)
+  flex-direction: column       ← top to bottom (↓) [tere code Example 2]
+  flex-direction: column-reverse ← bottom to top (↑)
+
+JUSTIFY-CONTENT (main axis pe alignment):
+  justify-content: flex-start    ← default, left mein
+  justify-content: flex-end      ← right mein
+  justify-content: center        ← center mein
+  justify-content: space-between ← [1   2   3] equal gaps (tere code Example 3)
+  justify-content: space-around  ← [ 1   2   3 ] around padding
+  justify-content: space-evenly  ← equal space har jagah
+
+ALIGN-ITEMS (cross axis pe alignment):
+  align-items: stretch           ← default, full height
+  align-items: flex-start        ← top pe
+  align-items: flex-end          ← bottom pe
+  align-items: center            ← center mein (tere code Example 4)
+  align-items: baseline          ← text baseline pe
+
+FLEX-WRAP (wrap karo ya nahi):
+  flex-wrap: nowrap    ← default, sab ek line mein (overflow ho sakta)
+  flex-wrap: wrap      ← wrap karo next line par (tere code Example 5)
+  flex-wrap: wrap-reverse ← reverse direction mein wrap
+
+ALIGN-CONTENT (wrap hone par, multiple rows ki alignment):
+  align-content: space-around  ← tere code Example 6!
+
+─────────────────────────────────────────────────────────────────────────────
+ITEM PROPERTIES (Children pe lagao):
+─────────────────────────────────────────────────────────────────────────────
+
+ORDER (kram):
+  order: 1   ← tere code Example 7, items ko reorder kiya
+  order: 5   ← bada order = baad mein dikhega
+
+FLEX-GROW (remaining space lena):
+  flex-grow: 1   ← 1 share le
+  flex-grow: 5   ← 5 share le (tere code Example 8)
+  → Item 2 aur 4 (grow:5) zyada space lenge item 1,3,5 (grow:1) se
+
+ALIGN-SELF (individual item ka alignment):
+  align-self: flex-start  ← is item ko top pe (tere code Example 9)
+  align-self: center
+  align-self: flex-end
+  align-self: stretch
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 4: CSS GRID (gridbasics.html se)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION: 2D layout system (rows AND columns dono control)
+  Flexbox = 1D (ya row ya column)
+  Grid = 2D (rows AND columns dono ek saath)
+
+TERE CODE SE:
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);    /* 3 columns, equal width */
+    grid-template-rows: 100px 200px 100px;    /* 3 rows, defined heights */
+    gap: 4px;                                 /* items ke beech space */
+  }
+
+grid-template-columns EXAMPLES:
+  grid-template-columns: 100px 200px 100px;  → fixed width columns
+  grid-template-columns: 1fr 2fr 1fr;        → fractional (1:2:1 ratio)
+  grid-template-columns: repeat(3, 1fr);     → 3 equal columns
+  grid-template-columns: repeat(4, minmax(100px, 1fr)); → responsive!
+  grid-template-columns: auto auto auto;     → content-width columns
+
+SPANNING ITEMS (item ko cross karna):
+  .item1 {
+    grid-column: 1/3;    /* column line 1 se 3 tak (2 columns span) */
+    grid-row: 1/2;       /* row line 1 se 2 tak (1 row span) */
+  }
+
+  .item2 {
+    grid-column: 3/4;    /* sirf column 3 */
+    grid-row: 1/3;       /* row 1 se 3 tak (2 rows span!) */
+  }
+
+  .item6 {
+    grid-column: 2/4;    /* column 2 se 4 tak */
+  }
+
+SHORTHAND:
+  grid-column: span 2;   /* 2 columns span karo */
+  grid-row: span 2;      /* 2 rows span karo */
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 5: RESPONSIVE DESIGN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MEDIA QUERIES:
+  @media (max-width: 768px) {
+    .container { flex-direction: column; }
+  }
+  → 768px se chhote screens par column direction
+
+  @media (min-width: 1024px) {
+    .container { max-width: 1200px; }
+  }
+  → 1024px se bade screens par
+
+VIEWPORT META TAG (ZARURI!):
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  → Mobile browsers ko batao: device width use karo, 1x zoom
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 QUICK CHEAT SHEET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+| Selector      | Example          | Selects                            |
+|---------------|------------------|------------------------------------|
+| *             | * {}             | All elements                       |
+| element       | p {}             | All <p>                            |
+| .class        | .btn {}          | Elements with class="btn"          |
+| #id           | #header {}       | Element with id="header"           |
+| A B           | div p {}         | p inside div (any depth)           |
+| A > B         | div > p {}       | p directly inside div              |
+| A + B         | h1 + p {}        | p immediately after h1             |
+| A ~ B         | h2 ~ p {}        | All p after h2 (siblings)          |
+| [attr]        | input[type] {}   | Inputs with type attribute         |
+| :hover        | a:hover {}       | Mouse hover state                  |
+| ::before      | p::before {}     | Before content                     |
+
+| Flexbox       | Property                    | Values                    |
+|---------------|-----------------------------|---------------------------|
+| Enable        | display: flex               | -                         |
+| Direction     | flex-direction              | row, column               |
+| Main axis     | justify-content             | center, space-between...  |
+| Cross axis    | align-items                 | center, flex-start...     |
+| Wrap          | flex-wrap                   | wrap, nowrap              |
+| Item order    | order                       | number                    |
+| Item grow     | flex-grow                   | number                    |
+| Self align    | align-self                  | flex-start, center...     |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  JO TUNE MISS KIYA HOGA - IMPORTANT GAPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) CSS SPECIFICITY (Kaun sa rule win karega?):
+   Jab multiple rules ek element pe apply hote hain:
+   Inline style > ID > Class > Element
+   1000      > 100  > 10    > 1   (points)
+   !important → Sab ko override karta hai (avoid karo!)
+
+2) CSS VARIABLES:
+   :root {
+     --primary-color: #007bff;
+     --font-size: 16px;
+   }
+   button { background: var(--primary-color); }
+   p { font-size: var(--font-size); }
+
+3) POSITION PROPERTY:
+   position: static     ← default
+   position: relative   ← top/left/right/bottom se apni normal position se move
+   position: absolute   ← nearest positioned ancestor ke relative
+   position: fixed      ← viewport ke relative (scroll nahi karta)
+   position: sticky     ← scroll pe stick hota hai
+
+4) Z-INDEX:
+   z-index sirf positioned elements (non-static) pe kaam karta hai
+   z-index: 10;   ← bada number = upar
+
+5) CSS TRANSITION:
+   transition: all 0.3s ease;
+   → Properties change hone par smooth animation
+
+6) CSS ANIMATION:
+   @keyframes fadeIn {
+     from { opacity: 0; }
+     to   { opacity: 1; }
+   }
+   .element { animation: fadeIn 1s ease; }

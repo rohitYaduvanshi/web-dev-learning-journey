@@ -1,0 +1,190 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║       JAVASCRIPT - CONDITIONS & CONTROL FLOW (Part 3 Revision)            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Yeh file padh ke ek hi baar mein sab kuch revise kar lo! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 1: IF - ELSE IF - ELSE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  if-else → program ko decide karne ka tarika ki kaunsa code run kare
+
+SYNTAX:
+  if (condition) {
+    // yahan code run hoga agar condition true ho
+  } else if (another condition) {
+    // yahan code run hoga agar pehli condition false ho aur yeh true ho
+  } else {
+    // yahan code run hoga agar koi bhi condition true na ho
+  }
+
+─────────────────────────────────────────────────────────────────────────────
+TERE CODE KE EXAMPLES (conditon-challenges.js):
+─────────────────────────────────────────────────────────────────────────────
+
+EXAMPLE 1: Number compare karna
+  let num1 = 5;
+  let num2 = 8;
+
+  if (num1 > num2) {
+    console.log("num 1 is greater than num2");
+  } else {
+    console.log("Nope, num1 is NOT greater");
+  }
+  // Output: "Nope, num1 is NOT greater"  (5 > 8 is false)
+
+EXAMPLE 2: String compare karna
+  let username = "chai";
+  let anotherUsername = "chai";
+
+  if (username == anotherUsername) {
+    console.log("Pick another username");   // runs! dono same hain
+  } else {
+    console.log("You can pick this username");
+  }
+
+EXAMPLE 3: typeof check karna
+  let score = "44";   // notice: "44" is a STRING, not a number!
+
+  if (typeof score === "number") {
+    console.log("Yep, this is a number");
+  } else {
+    console.log("No that is not a number");   // runs! "44" is string
+  }
+
+EXAMPLE 4: Boolean check
+  let isTeaReady = false;
+
+  if (isTeaReady) {
+    console.log("Tea is Ready");
+  } else {
+    // nothing prints (this block runs but is commented)
+  }
+
+EXAMPLE 5: Array empty check karna
+  let items = ["item1"];
+
+  if (items.length === 0) {
+    console.log("Array is empty");
+  } else {
+    console.log("Array is NOT empty");   // runs! 1 item hai
+  }
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 2: SWITCH STATEMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  Switch = jab ek variable ki bahut saari possible values check karni ho
+
+SYNTAX:
+  switch (variable) {
+    case value1:
+      // code
+      break;
+    case value2:
+      // code
+      break;
+    default:
+      // code agar koi match na ho
+  }
+
+EXAMPLE:
+  let day = "Monday";
+
+  switch (day) {
+    case "Monday":
+      console.log("Week start!");
+      break;
+    case "Friday":
+      console.log("Weekend coming!");
+      break;
+    case "Saturday":
+    case "Sunday":
+      console.log("Weekend!");
+      break;
+    default:
+      console.log("Normal day");
+  }
+  // Output: "Week start!"
+
+⚠️ BREAK LAGANA MAT BHULO!
+  Agar break nahi lagaya to "fall-through" ho jata hai:
+  Matlab uske baad ke saare cases bhi run ho jayenge!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 3: TRUTHY aur FALSY VALUES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  JS mein if(something) → "something" ko boolean mein convert karta hai
+  FALSY = jo false ki tarah behave kare
+  TRUTHY = jo true ki tarah behave kare
+
+FALSY VALUES (sirf yeh 6 hain!):
+  false
+  0
+  ""    (empty string)
+  null
+  undefined
+  NaN
+
+TRUTHY VALUES (baaki sab):
+  true
+  1, -1, 2.5, 100
+  "hello", "0", "false"  (non-empty strings!)
+  []    (empty array! ← surprising!)
+  {}    (empty object! ← surprising!)
+
+EXAMPLE:
+  if ([]) {
+    console.log("Array is truthy!");   // YEH PRINT HOGA! Empty array truthy hai!
+  }
+
+  if ("") {
+    console.log("Will NOT print");   // empty string falsy hai
+  }
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 QUICK CHEAT SHEET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+| Scenario                    | Code                              | Use          |
+|-----------------------------|-----------------------------------|--------------|
+| Simple condition            | if (x > 5) {}                    | if-else      |
+| Multiple exact values       | switch(day) { case "Mon": }      | switch       |
+| Inline 1-liner              | let res = x > 5 ? "big" : "small"| ternary      |
+| Default value               | let name = user ?? "Guest";       | ??           |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  JO TUNE MISS KIYA HOGA - IMPORTANT GAPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) TERNARY OPERATOR (1 line mein if-else):
+   let score = 85;
+   let grade = score >= 90 ? "A" : score >= 70 ? "B" : "C";
+   // 85 >= 90? No. 85 >= 70? Yes → "B"
+
+2) SHORT-CIRCUIT EVALUATION:
+   && → pehla falsy milte hi rok deta hai
+   || → pehla truthy milte hi rok deta hai
+
+   let name = "" || "Guest";      // "Guest" (empty string falsy tha)
+   let user = null && user.name;  // null (pehle null mila, rok gaya)
+
+   REAL USE:
+   let isLoggedin = true;
+   isLoggedin && console.log("Welcome!");  // prints only if logged in
+
+3) typeof check with conditions:
+   let val = "44";
+   if (typeof val === "number") { ... }   // === use karo typeof ke saath
+
+4) MULTIPLE CONDITIONS:
+   let age = 25;
+   if (age >= 18 && age <= 60) {
+     console.log("Working age");
+   }

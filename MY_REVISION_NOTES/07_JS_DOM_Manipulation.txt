@@ -1,0 +1,241 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║       JAVASCRIPT - DOM MANIPULATION (Part 7 & 8 Revision)                 ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Yeh file padh ke ek hi baar mein sab kuch revise kar lo! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 1: DOM KYA HAI?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DOM = Document Object Model
+
+  DEFINITION:
+    HTML page load hoti hai to browser uska ek tree structure banata hai.
+    JavaScript us tree ko access aur modify kar sakta hai.
+    Is tree ko DOM kehte hain.
+
+  HTML → Browser → DOM Tree ← JavaScript can read/write this!
+
+  STRUCTURE:
+    document
+    └── html
+        ├── head
+        │   └── title
+        └── body
+            ├── h1
+            ├── p
+            └── button
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 2: ELEMENT SELECT KARNA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+METHOD 1: getElementById() - ID se ek element
+  let paragraph = document.getElementById("myParagraph");
+
+METHOD 2: querySelector() - CSS selector se pehla match
+  let btn = document.querySelector("#changeTextButton");   // ID
+  let first = document.querySelector(".teaItem");          // class
+  let h1 = document.querySelector("h1");                   // tag
+
+METHOD 3: querySelectorAll() - CSS selector se SAARE matches
+  let allItems = document.querySelectorAll(".teaItem");    // NodeList milti hai
+
+METHOD 4: getElementsByClassName() - Class se
+  let items = document.getElementsByClassName("teaItem");
+
+METHOD 5: getElementsByTagName() - Tag se
+  let allLi = document.getElementsByTagName("li");
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 3: ELEMENT MODIFY KARNA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERE CODE SE (script.js part8):
+
+EXAMPLE 1: Text change karna
+  document.getElementById("changeTextButton").addEventListener("click", function () {
+    let paragraph = document.getElementById("myParagraph");
+    paragraph.textContent = "the paragraph is changed";
+  });
+
+  textContent → sirf text (HTML tags ignore karta hai)
+  innerHTML   → HTML bhi set kar sakta hai (careful with XSS!)
+
+EXAMPLE 3: Style change karna
+  document.getElementById("changeOrder").addEventListener("click", function () {
+    let coffeeType = document.getElementById("coffeeType");
+    coffeeType.textContent = "Espresso";
+    coffeeType.style.backgroundColor = "brown";   // CSS camelCase mein!
+    coffeeType.style.padding = "5px";
+  });
+
+EXAMPLE 4: Naya element BANANA (createElement)
+  document.getElementById("addNewItem").addEventListener("click", function () {
+    let newItem = document.createElement("li");    // naya <li> banao
+    newItem.textContent = "Eggs";
+    document.getElementById("shoppingList").appendChild(newItem);  // add karo
+  });
+
+EXAMPLE 5: Element REMOVE karna
+  document.getElementById("removeLastTask").addEventListener("click", function () {
+    let taskList = document.getElementById("taskList");
+    taskList.lastElementChild.remove();  // last child remove karo
+  });
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 4: DOM TRAVERSAL (Navigate karna)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERE CODE SE (Example 2):
+  let citiesList = document.getElementById("citiesList");
+  citiesList.firstElementChild.classList.add("highlight");  // pehle child ka class change
+
+TRAVERSAL PROPERTIES:
+  element.parentElement      → parent element
+  element.children           → all child elements (HTMLCollection)
+  element.firstElementChild  → pehla child
+  element.lastElementChild   → aakhri child
+  element.nextElementSibling → agla sibling
+  element.previousElementSibling → pichla sibling
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 5: CSS CLASS MANIPULATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERE CODE SE (Example 10):
+  document.getElementById("toggleHighlight").addEventListener("click", function () {
+    let descriptionText = document.getElementById("descriptionText");
+    descriptionText.classList.toggle("highlight");   // agar hai to hatao, nahi to lagao
+  });
+
+classList METHODS:
+  element.classList.add("className")     → class add karo
+  element.classList.remove("className")  → class remove karo
+  element.classList.toggle("className")  → toggle (add/remove alternately)
+  element.classList.contains("className")→ true/false check karo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 6: EVENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION: Events = user actions (click, type, hover etc.) ya browser events
+
+  SYNTAX:
+    element.addEventListener("eventName", callbackFunction);
+
+COMMON EVENTS:
+  "click"       → mouse click
+  "dblclick"    → double click (tere code Example 6!)
+  "mouseover"   → mouse hover
+  "mouseout"    → mouse leaves
+  "keydown"     → key press down
+  "keyup"       → key released
+  "submit"      → form submit
+  "change"      → input value change
+  "input"       → real-time input
+  "DOMContentLoaded" → page load complete
+
+TERE EXAMPLES:
+
+DOUBLE CLICK (Example 6):
+  document.getElementById("clickMeButton").addEventListener("dblclick", function () {
+    alert("chaicode");
+  });
+
+FORM SUBMIT (Example 8):
+  document.getElementById("feedbackForm").addEventListener("submit", function (event) {
+    event.preventDefault();   // ⚠️ IMPORTANT! Default form submit (page reload) rokna!
+    let feedback = document.getElementById("feedbackInput").value;
+    document.getElementById("feedbackDisplay").textContent = `Feedback is: ${feedback}`;
+  });
+
+DOM CONTENT LOADED (Example 9):
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("domStatus").textContent = "DOM fully loaded";
+  });
+  // Yeh tab run hota hai jab HTML fully parse ho jaye
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 7: EVENT DELEGATION (Advanced!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  Har child pe alag event lagane ki bajaye parent pe ek event lagao.
+  Event bubble karke parent tak pahunch jaata hai (Event Bubbling).
+
+TERE CODE SE (Example 7):
+  document.getElementById("teaList").addEventListener("click", function (event) {
+    if (event.target && event.target.matches(".teaItem")) {   // kaunsa child click hua?
+      alert("You selected: " + event.target.textContent);
+    }
+  });
+
+  HTML:
+  <ul id="teaList">
+    <li class="teaItem">Green Tea</li>    ← parent pe event hai, child pe nahi!
+    <li class="teaItem">Black Tea</li>
+  </ul>
+
+  event.target → actually kaunsa element click hua (child)
+  this         → kaunpe event listener laga hai (parent)
+
+  WHY USE DELEGATION?
+  1. Dynamically add hone wale elements pe bhi kaam karta hai
+  2. Less memory (1 listener vs N listeners)
+  3. Performance better
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 QUICK CHEAT SHEET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+| Task                  | Code                                         |
+|-----------------------|----------------------------------------------|
+| ID se element lo      | document.getElementById("id")               |
+| CSS selector se lo    | document.querySelector(".class")            |
+| Text change karo      | el.textContent = "new text"                 |
+| HTML change karo      | el.innerHTML = "<b>bold</b>"               |
+| Style change karo     | el.style.color = "red"                      |
+| Naya element banao    | document.createElement("div")               |
+| Append karo           | parent.appendChild(child)                   |
+| Remove karo           | el.remove()                                 |
+| Class add karo        | el.classList.add("class")                   |
+| Class remove karo     | el.classList.remove("class")                |
+| Class toggle karo     | el.classList.toggle("class")               |
+| Event lagao           | el.addEventListener("click", fn)            |
+| Form submit roko      | event.preventDefault()                      |
+| Event target kya tha  | event.target                                |
+| Event stop bubbling   | event.stopPropagation()                     |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  JO TUNE MISS KIYA HOGA - IMPORTANT GAPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) setAttribute() aur getAttribute():
+   el.setAttribute("data-id", "123");
+   el.getAttribute("data-id");   // "123"
+
+2) data-* attributes (tere ecommerce project mein tha!):
+   <button data-id="1">Add to cart</button>
+   let productId = parseInt(e.target.getAttribute("data-id"));
+   // HTML mein custom data store karo, JS mein read karo!
+
+3) innerHTML vs textContent vs innerText:
+   textContent → sirf text, HTML tags ko text maan kar dikhata hai
+   innerHTML   → HTML parse karta hai (DANGEROUS with user input!)
+   innerText   → visible text, hidden elements skip karta hai
+
+4) insertBefore():
+   parent.insertBefore(newElement, referenceElement);
+
+5) Event Bubbling aur Capturing:
+   Bubbling (default): Child → Parent → document
+   Capturing: document → Parent → Child
+   el.addEventListener("click", fn, true);  // true = capturing phase
+
+6) stopPropagation() - tere todo app mein tha!:
+   li.querySelector("button").addEventListener("click", (e) => {
+     e.stopPropagation();  // delete button click karo to parent click na fire ho!
+   });

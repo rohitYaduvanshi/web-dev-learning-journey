@@ -1,0 +1,196 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║           BUGS FOUND IN YOUR CODE - FIX THESE!                            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Yeh file padho aur apne code ke bugs fix karo! 🐛
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔴 BUG 1: TODO APP - DELETE FILTER WRONG (js-projects/01_todo-localstorage/script.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LINE 43 - WRONG CODE:
+  tasks = tasks.filter((t) => t.id === task.id);    ← WRONG! === rakhega sirf yahi!
+
+WHY IT'S WRONG:
+  Suppose tasks = [{id:1}, {id:2}, {id:3}]
+  Hum id:2 delete karna chahte hain
+  tasks.filter(t => t.id === 2)  → [{id:2}]  ← Sirf id:2 bachega, baaki DELETE ho gaye!
+  Ulta ho gaya! Humne jo delete karna tha, wohi bacha aur baaki sab gaye!
+
+CORRECT CODE:
+  tasks = tasks.filter((t) => t.id !== task.id);    ← !== use karo!
+  → t.id !== task.id means: "jinki id MATCH NAHI karti unhe rakho"
+  → Yani matching wala delete ho jayega
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔴 BUG 2: WEATHER APP - showError() FUNCTION WRONG (js-projects/02_weather/script.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WRONG CODE (line 54-57):
+  function showError() {
+    weatherInfo.classList.remove("hidden");   ← weatherInfo SHOW ho raha hai?!
+    errorMessage.classList.add("hidden");     ← errorMessage HIDE ho raha hai?!
+  }
+
+WHY IT'S WRONG:
+  Error aane par humein errorMessage DIKHANA tha
+  Par yeh ulta kar raha hai:
+  - weatherInfo (weather display) show kar raha hai
+  - errorMessage hide kar raha hai
+  = Error aane par bhi normal weather section dikhega, error nahi dikhega!
+
+CORRECT CODE:
+  function showError() {
+    weatherInfo.classList.add("hidden");       ← weather info hide karo
+    errorMessage.classList.remove("hidden");   ← error message SHOW karo!
+  }
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔴 BUG 3: FUNCTIONS FILE - DUPLICATE FUNCTION NAME (jsFoundation/part5/functions.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WRONG CODE:
+  // Task 1 (line 6):
+  function makeTea(typeOfTea) { ... }   ← Pehla makeTea
+
+  // Task 4 (line 41):
+  function makeTea(typeOfTea) { ... }   ← DUPLICATE! Same naam se doosra!
+
+WHY IT'S WRONG:
+  Jab aap same naam se 2 functions banate ho, doosra pehle ko overwrite kar deta hai.
+  Task 1 wala makeTea NEVER run karega kyunki Task 4 wala use replace kar deta hai.
+
+CORRECT FIX:
+  Task 1 ke function ka naam alag rakho:
+  function makeTea_v1(typeOfTea) { ... }   ← ya koi unique naam
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔴 BUG 4: FUNCTIONS FILE - UNREACHABLE CODE (jsFoundation/part5/functions.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WRONG CODE (line 7-8):
+  function makeTea(typeOfTea) {
+    return `Making ${typeOfTea}`;
+    console.log(test);   ← YEH KABHI NAHI CHALEGA!
+  }
+
+WHY IT'S WRONG:
+  return statement ke baad koi bhi code run nahi hota.
+  console.log(test) = dead code (aur 'test' variable exist bhi nahi karta!)
+
+CORRECT FIX:
+  function makeTea(typeOfTea) {
+    return `Making ${typeOfTea}`;
+    // Delete the line below return!
+  }
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔴 BUG 5: TODO APP - removeTask NOT DEFINED (nodejs/todo/todo.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WRONG CODE (line 38-39):
+  } else if (command === "remove") {
+    removeTask(parseInt(argument));   ← removeTask defined hi nahi hai!
+  }
+
+WHY IT'S WRONG:
+  removeTask function ka definition missing hai!
+  Agar koi "remove 2" command chalaye → ReferenceError: removeTask is not defined
+
+CORRECT FIX - Add this function:
+  const removeTask = (taskIndex) => {
+    const tasks = loadTasks();
+    if (taskIndex < 1 || taskIndex > tasks.length) {
+      console.log("Invalid task number!");
+      return;
+    }
+    const removed = tasks.splice(taskIndex - 1, 1);  // 1-indexed to 0-indexed
+    saveTasks(tasks);
+    console.log("Task removed:", removed[0].task);
+  };
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔴 BUG 6: ASSIGNMENT - isNaN(number) WRONG VARIABLE (Assignment/one.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WRONG CODE (line 29 and 46):
+  if (typeof num !== "number" || isNaN(number)) {   ← 'number' should be 'num'!
+
+WHY IT'S WRONG:
+  Parameter ka naam 'num' hai, par isNaN(number) mein 'number' use kiya
+  'number' variable exist nahi karta yahan → ReferenceError!
+
+CORRECT FIX:
+  if (typeof num !== "number" || isNaN(num)) {   ← 'num' use karo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔴 BUG 7: EMPLOYEE CLASS - NEGATIVE SALARY ERROR BUT STILL CONTINUES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WRONG CODE (oop-master.js, line 159):
+  let emp = new Employee("Alice", -50000);   ← Negative salary!
+
+WHAT HAPPENS:
+  Constructor mein check hai: if (salary < 0) throw new Error(...)
+  Yeh error throw karega, but test file mein try-catch nahi hai!
+  Error uncaught rahegi → program crash!
+
+CORRECT FIX:
+  try {
+    let emp = new Employee("Alice", -50000);  // This will throw
+  } catch (error) {
+    console.error("Failed to create employee:", error.message);
+  }
+
+  // Ya valid salary use karo:
+  let emp = new Employee("Alice", 50000);   ← Positive!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🟡 CODE SMELL: LEVEL UP CHALLENGES - WRONG VARIABLE (levelUpChallenges.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WRONG CODE (line 163-168):
+  for (let i = 0; i < myNumbers.length; i++) {
+    if (numbers[i] === 7) {           ← 'numbers' used instead of 'myNumbers'!
+      continue;
+    }
+    doubledNumbers.push(numbers[i] * 2);  ← 'numbers' again!
+  }
+
+CORRECT FIX:
+  for (let i = 0; i < myNumbers.length; i++) {
+    if (myNumbers[i] === 7) {         ← myNumbers!
+      continue;
+    }
+    doubledNumbers.push(myNumbers[i] * 2);  ← myNumbers!
+  }
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 BUG SUMMARY TABLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+| # | File                        | Bug                        | Fix                     |
+|---|-----------------------------|----------------------------|-------------------------|
+| 1 | 01_todo/script.js (L43)     | === instead of !==         | Use !== in filter()     |
+| 2 | 02_weather/script.js (L54)  | showError shows wrong el   | Swap add/remove         |
+| 3 | part5/functions.js (L41)    | Duplicate function name    | Rename one function     |
+| 4 | part5/functions.js (L8)     | Code after return          | Delete dead code        |
+| 5 | nodejs/todo.js (L38)        | removeTask undefined       | Define the function     |
+| 6 | Assignment/one.js (L29,46)  | isNaN(number) → isNaN(num) | Fix variable name       |
+| 7 | oop-master.js (L159)        | Uncaught error from -salary| Wrap in try/catch       |
+| 8 | levelUpChallenges.js (L163) | numbers vs myNumbers       | Fix variable names      |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💡 HOW TO AVOID BUGS - TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. ALWAYS use === and !== (strict equality)
+2. ALWAYS test your functions manually with console.log
+3. Try-catch use karo for risky operations (API calls, DB, file read)
+4. Variable names consistent rakhna - copy-paste karte waqt dhyan rakho
+5. Code after return statement delete karo (unreachable code)
+6. Functions define karo pehle, call baad mein (ya hoisting ka dhyan rakho)
+7. filter() ke sath condition double check karo:
+   - Rakhna chahte hain → condition true honi chahiye
+   - Hatana chahte hain → condition false honi chahiye (negate karo!)

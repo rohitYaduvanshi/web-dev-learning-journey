@@ -1,0 +1,186 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║       JAVASCRIPT - OPERATORS (Part 1 Revision)                             ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Yeh file padh ke ek hi baar mein sab kuch revise kar lo! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 1: ARITHMETIC OPERATORS (Basic Math)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tere code se (operations.js):
+
+  let addition  = 4 + 5;   // 9    → addition (jod)
+  let subtract  = 9 - 3;   // 6    → subtraction (ghata)
+  let mult      = 3 * 5;   // 15   → multiplication (guna)
+  let divi      = 8 / 2;   // 4    → division (bhag)
+  let reminder  = 9 % 2;   // 1    → modulus / remainder (shesh)
+  let expo      = 2 ** 3;  // 8    → exponentiation (2 ki power 3)
+
+MODULUS kya karta hai?
+  9 % 2 = 1   (9 ko 2 se divide karo, bacha kya? 1)
+  10 % 2 = 0  (10 bilkul divide ho gaya, bacha 0) → EVEN number check!
+  7 % 2 = 1   → ODD number
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 2: INCREMENT & DECREMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tere code se:
+
+  let myscore = 110;
+  myscore++;           // myscore = 111  (1 add karta hai)
+
+  let credits = 56;
+  credits--;           // credits = 55  (1 ghata deta hai)
+
+POST vs PRE increment:
+  let a = 5;
+  console.log(a++);   // Output: 5 (pehle value use karta hai, phir increment)
+  console.log(a);     // Output: 6 (ab increment ho chuka hai)
+
+  let b = 5;
+  console.log(++b);   // Output: 6 (pehle increment karta hai, phir value use)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 3: ASSIGNMENT OPERATORS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tere code se (assignment.js):
+
+  let num1 = 10;
+  num1 /= 5;    // num1 = num1 / 5 = 2  → shorthand for division
+
+SAARE ASSIGNMENT OPERATORS:
+  x = 5     // assign
+  x += 3    // x = x + 3   → x becomes 8
+  x -= 2    // x = x - 2   → x becomes 6
+  x *= 4    // x = x * 4   → x becomes 24
+  x /= 6    // x = x / 6   → x becomes 4
+  x %= 3    // x = x % 3   → x becomes 1
+  x **= 2   // x = x ** 2  → x becomes 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 4: COMPARISON OPERATORS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tere code se:
+
+  let num1 = 3; let num2 = 3; let num3 = 6;
+
+  console.log(num1 == num2);  // true  → equal (loose, type ignore karta hai)
+  console.log(num1 != num3);  // true  → not equal
+  console.log(num1 > num3);   // false → greater than
+  console.log(num1 < num3);   // true  → less than
+
+SAARE COMPARISON OPERATORS:
+  ==    → loose equality (type convert karke compare)
+  ===   → strict equality (type bhi same chahiye) ← ALWAYS USE THIS
+  !=    → not equal (loose)
+  !==   → strict not equal ← USE THIS
+  >     → greater than
+  <     → less than
+  >=    → greater than or equal
+  <=    → less than or equal
+
+IMPORTANT EXAMPLES:
+  "5" == 5    → true   (string "5" ko number 5 mein convert kiya)
+  "5" === 5   → false  (alag types)
+  null == undefined  → true  (special case)
+  null === undefined → false
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 5: LOGICAL OPERATORS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tere code se (logical.js):
+
+  let isLoggedin = true;
+  let ispaid    = true;
+
+  // AND operator (&&) → Dono true ho tabhi true
+  console.log(isLoggedin && ispaid);   // true (dono true hain)
+
+  let isEmailuser  = true;
+  let isGoogleuser = false;
+
+  // OR operator (||) → Koi ek true ho to true
+  console.log(isEmailuser || isGoogleuser);  // true (email true hai)
+
+  // NOT operator (!) → Value ulta kar deta hai
+  console.log(!isLoggedin);   // false (true was flipped)
+
+TRUTH TABLE:
+  AND (&&):    true && true = true
+               true && false = false
+               false && true = false
+               false && false = false
+
+  OR (||):     true || true = true
+               true || false = true
+               false || true = true
+               false || false = false
+
+  NOT (!):     !true = false
+               !false = true
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 6: OPERATOR PRECEDENCE (Kaun pehle calculate hoga?)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tere code se (opePre.js):
+
+  let score = ((2 * (3 + 2)) - 1);
+  // Step 1: (3 + 2) = 5        ← inner bracket pehle
+  // Step 2: 2 * 5 = 10         ← then multiply
+  // Step 3: 10 - 1 = 9         ← then subtract
+  console.log(score);  // 9
+
+ORDER (High to Low priority):
+  1. () Parentheses (brackets)
+  2. ** Exponentiation
+  3. * / % Multiplication, Division, Modulus
+  4. + -  Addition, Subtraction
+  5. < > <= >= Comparison
+  6. == != === !== Equality
+  7. && AND
+  8. || OR
+  9. = += -= Assignment
+
+REAL EXAMPLE:
+  2 + 3 * 4    = 14    (* pehle hota hai: 3*4=12, then 2+12=14)
+  (2 + 3) * 4  = 20    (bracket se pehle: 2+3=5, then 5*4=20)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  JO TUNE MISS KIYA HOGA - IMPORTANT GAPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) TERNARY OPERATOR (shorthand if-else):
+   condition ? valueIfTrue : valueIfFalse
+
+   let age = 18;
+   let status = age >= 18 ? "Adult" : "Minor";
+   console.log(status);  // "Adult"
+
+2) NULLISH COALESCING (??) - New Modern JS:
+   null ?? "default"      → "default"   (null ya undefined par default deta hai)
+   undefined ?? "default" → "default"
+   0 ?? "default"         → 0           (0 is NOT null/undefined)
+   "" ?? "default"        → ""          ("" is NOT null/undefined)
+
+   vs OR (||):
+   0 || "default"   → "default"  (0 is falsy!)
+   0 ?? "default"   → 0          (?? only checks null/undefined)
+
+3) OPTIONAL CHAINING (?.):
+   let user = null;
+   user?.name   → undefined  (error nahi aayega!)
+   user.name    → ERROR! Cannot read property of null
+
+   This is super useful when API se data aaye aur kuch null ho sakta ho.
+
+4) STRING CONCATENATION with +:
+   "hello" + " " + "world"  → "hello world"
+   "Score: " + 100          → "Score: 100"
+   100 + "!"                → "100!"   (number string ban gaya)

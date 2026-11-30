@@ -1,0 +1,359 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║       JAVASCRIPT - ADVANCED (Part 9 - Closure, Async, Modules)            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Yeh file padh ke ek hi baar mein sab kuch revise kar lo! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 1: CLOSURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  Closure = jab inner function outer function ke variables ko access karta hai
+  EVEN AFTER outer function has finished executing!
+  Inner function "closes over" outer function ka scope.
+
+TERE CODE SE (clousure.js):
+  function outer() {
+    let counter = 4;         // outer ka variable
+    return function () {     // inner function return ho raha hai
+      counter++;             // outer ka counter access kar raha hai!
+      return counter;
+    };
+  }
+
+  let increment = outer();   // outer() run ho gaya, counter = 4
+  console.log(increment());  // 5  (counter++ → 5)
+  console.log(increment());  // 6  (counter++ → 6)
+  console.log(increment());  // 7  (counter++ → 7)
+
+MAGIC: outer() already execute ho chuki hai, phir bhi counter alive hai!
+  Kyunki inner function us counter ko "close over" kar raha hai.
+
+REAL LIFE USE:
+  1) Private variables banana
+  2) Factory functions
+  3) Memoization
+
+EXAMPLE - Private counter:
+  function makeCounter() {
+    let count = 0;         // Private! Bahar se access nahi
+    return {
+      increment: () => ++count,
+      decrement: () => --count,
+      getCount: () => count,
+    };
+  }
+  let counter = makeCounter();
+  counter.increment();  // 1
+  counter.increment();  // 2
+  counter.getCount();   // 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 2: THIS CONTEXT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERE CODE SE (thisContext.js):
+  const person = {
+    name: "Hitesh",
+    greet() {
+      console.log(`Hi, I am ${this.name}`);
+    },
+  };
+
+  person.greet();         // "Hi, I am Hitesh"  → this = person ✅
+
+  const greetFunction = person.greet;
+  greetFunction();        // "Hi, I am undefined"  → this = global! ❌
+
+  const boundGreet = person.greet.bind({ name: "John" });
+  boundGreet();           // "Hi, I am John"  → bind se this fix kiya ✅
+
+'this' RULES:
+  1. Regular function call: this = global (window in browser, undefined in strict mode)
+  2. Method call (obj.method()): this = obj
+  3. Arrow function: this = outer scope ka this (apna nahi hota)
+  4. new ke saath: this = naya object
+
+BIND, CALL, APPLY:
+  bind()  → new function return karta hai with fixed 'this' (call baad mein)
+  call()  → function turant call karta hai, this + args separately
+  apply() → function turant call karta hai, this + args array mein
+
+  function introduce(greeting, punctuation) {
+    return `${greeting}, I am ${this.name}${punctuation}`;
+  }
+
+  let person = { name: "Rohit" };
+
+  introduce.call(person, "Hello", "!");    // "Hello, I am Rohit!"
+  introduce.apply(person, ["Hi", "?"]);   // "Hi, I am Rohit?"
+  let boundFn = introduce.bind(person);   // new function
+  boundFn("Hey", ".");                    // "Hey, I am Rohit."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 3: PROMISES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  Promise = future mein kuch dene ka waada
+  3 states: PENDING → RESOLVED (fulfill) ya REJECTED
+
+TERE CODE SE (promises.js):
+  function fetchData() {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        let success = true;
+        if (success) {
+          resolve("Data fetched successfully");   // success!
+        } else {
+          reject("Error fetching data");          // failure!
+        }
+      }, 3000);    // 3 second baad
+    });
+  }
+
+  fetchData()
+    .then((data) => {               // success case
+      console.log(data);
+      return data.toLowerCase();   // next .then ko value pass karo
+    })
+    .then((value) => {             // chained - previous return value milti hai
+      console.log(value);
+    })
+    .catch((error) => console.error(error));   // error case
+
+PROMISE STATES SAMAJHNA:
+  new Promise() banaya → PENDING state
+  resolve() call hua   → FULFILLED → .then() run hoga
+  reject() call hua    → REJECTED  → .catch() run hoga
+
+PROMISE CHAINING:
+  .then().then().then()  → ek ke baad ek run hote hain
+  .catch() → chain mein kahi bhi error aaye to yahan aata hai
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 4: ASYNC / AWAIT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  async/await = promises ka clean, readable syntax
+  async function = Promise return karta hai
+  await = Promise resolve hone tak ruko (sirf async function ke andar)
+
+TERE CODE SE (asyncAwait.js):
+  function fetchUserData() {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        reject({ name: "chaicode", url: "https://chaicode.com" });
+      }, 3000);
+    });
+  }
+
+  async function getUserData() {
+    try {
+      console.log("Fetching user data...");
+      const userData = await fetchUserData();   // ruko jab tak promise settle ho
+      console.log("User data: ", userData);
+    } catch (error) {                            // reject hua to yahan aao
+      console.log("Error fetching data", error);
+    }
+  }
+  getUserData();
+
+HOW IT WORKS:
+  1. getUserData() call → "Fetching user data..." print
+  2. await fetchUserData() → 3 second wait...
+  3. reject() hua → catch block mein gaya
+  4. "Error fetching data" print
+
+TRY/CATCH = async mein error handling!
+  try { ... risky code ... }
+  catch(error) { ... handle error ... }
+  finally { ... hamesha chalega ... }
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 5: PROMISE.ALL (Parallel Async)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERE CODE SE (asyncAwaitpart2.js):
+  async function getBlogData() {
+    const [postData, commentData] = await Promise.all([
+      fetchPostData(),      // dono ek saath start hote hain!
+      fetchCommentData(),
+    ]);
+    console.log(postData);
+    console.log(commentData);
+  }
+
+SEQUENTIAL vs PARALLEL:
+  // SEQUENTIAL (slow - 2+3 = 5 seconds):
+  const postData = await fetchPostData();      // 2 seconds wait
+  const commentData = await fetchCommentData(); // 3 seconds wait
+
+  // PARALLEL (fast - max(2,3) = 3 seconds):
+  const [postData, commentData] = await Promise.all([
+    fetchPostData(),
+    fetchCommentData(),
+  ]);
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 6: MODULES (CJS aur ESM)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  Module = alag file mein code likhna aur dusri file mein use karna
+
+─────────────────────────────────────────────────────────────────────────────
+CJS (CommonJS) - Node.js ka purana style
+─────────────────────────────────────────────────────────────────────────────
+
+TERE CODE SE (mathOperationsC.js):
+  // EXPORT (mathOperationsC.js):
+  function add(a, b) { return a + b; }
+  function subtract(a, b) { return a - b; }
+  function multiply(a, b) { return a * b; }
+
+  module.exports = {    // sab export karo as object
+    add,
+    subtract,
+    multiply,
+  };
+
+  // IMPORT (appC.js):
+  const mathOperations = require("./mathOperationsC.js");
+  console.log(mathOperations.add(2, 2));  // 4
+
+─────────────────────────────────────────────────────────────────────────────
+ESM (ES Modules) - Modern JS style
+─────────────────────────────────────────────────────────────────────────────
+
+TERE CODE SE (mathOperationsM.js):
+  // NAMED EXPORT:
+  export function add(a, b) { return a + b; }
+  export function subtract(a, b) { return a - b; }
+
+  // DEFAULT EXPORT:
+  export default function multiply(a, b) { return a * b; }
+
+  // IMPORT (appM.js):
+  import multiply from "./mathOperationsM.js";          // default import
+  import { add, subtract } from "./mathOperationsM.js"; // named import
+
+  console.log(multiply(2, 2));   // 4
+  console.log(add(2, 2));        // 4
+
+DIFFERENCE CJS vs ESM:
+  CJS: require() / module.exports - synchronous, Node.js default
+  ESM: import / export - asynchronous, modern browsers + Node.js (with .mjs or type:module)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 7: GENERATORS & ITERATORS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERE CODE SE (generatorIterator.js):
+  function* numberGenerator() {    // * lagao generator ke liye
+    yield 1;    // ruko yahan, 1 do
+    yield 2;    // ruko yahan, 2 do
+    yield 3;    // ruko yahan, 3 do
+  }
+
+  let gen = numberGenerator();
+  let genTwo = numberGenerator();
+
+  console.log(gen.next().value);   // 1
+  console.log(gen.next().value);   // 2
+  console.log(gen.next().value);   // 3
+  console.log(gen.next().value);   // undefined (khatam)
+
+  console.log(genTwo.next().value);  // 1 (apna independent state)
+
+GENERATOR CONCEPTS:
+  yield = pause karo aur value do
+  .next() = aage badho
+  .next() returns: { value: ..., done: true/false }
+  done = true when no more yields
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 8: PROTOTYPAL INHERITANCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERE CODE SE (prototypalInheritance.js):
+  function Person(name) {
+    this.name = name;
+  }
+
+  Person.prototype.greet = function () {    // Prototype pe method add
+    console.log(`Hello, my name is ${this.name}`);
+  };
+
+  let hitesh = new Person("hitesh");
+  hitesh.greet();   // "Hello, my name is hitesh"
+
+PROTOTYPE CHAIN:
+  hitesh.greet() dhundha kaise?
+  1. hitesh object mein dekha → nahi mila
+  2. hitesh.__proto__ (Person.prototype) mein dekha → MILA! greet hai yahaan!
+  3. Person.prototype.__proto__ (Object.prototype) mein dekha
+  4. null pe aaya → chain end
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 QUICK CHEAT SHEET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+| Concept       | Simple Explanation                              |
+|---------------|-------------------------------------------------|
+| Closure       | Inner function remembers outer scope           |
+| this          | Current execution context                      |
+| bind()        | Fix 'this' to a specific object                |
+| Promise       | Future value: pending → resolved/rejected      |
+| async/await   | Clean syntax for promises                      |
+| Promise.all   | Multiple promises simultaneously               |
+| module.exports| CJS export (Node.js old style)                |
+| import/export | ESM modern style                               |
+| Generator     | Pause/resume function with yield               |
+| Prototype     | Shared methods for all instances               |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  JO TUNE MISS KIYA HOGA - IMPORTANT GAPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) FETCH API (Real API calls):
+   async function getData() {
+     const response = await fetch("https://api.example.com/data");
+     if (!response.ok) throw new Error("Network error");
+     const data = await response.json();
+     return data;
+   }
+   // response.json() → body ko JSON mein parse karta hai
+   // response.ok → status 200-299 ke liye true
+
+2) EVENT LOOP samajhna:
+   setTimeout(() => console.log("async"), 0);
+   console.log("sync");
+   // Output: "sync" pehle, phir "async"
+   // Why? setTimeout = async task (callback queue mein jaata hai)
+   // Pehle sync code complete hota hai, phir async
+
+3) PROMISE.ALLSETTLED (koi bhi fail ho to bhi sabka result):
+   Promise.allSettled([p1, p2, p3])
+   .then(results => results.forEach(r => console.log(r.status)));
+   // { status: "fulfilled", value: ... }
+   // { status: "rejected", reason: ... }
+
+4) PROMISE.RACE (pehla settle hone wala wins):
+   Promise.race([p1, p2]).then(first => console.log(first));
+
+5) ERROR HANDLING best practice:
+   async function safe() {
+     try {
+       const data = await riskyOperation();
+       return data;
+     } catch(error) {
+       console.error("Failed:", error.message);
+       return null;   // graceful fallback
+     } finally {
+       console.log("Always runs");  // cleanup
+     }
+   }

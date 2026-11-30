@@ -1,0 +1,231 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║       JAVASCRIPT - FUNCTIONS (Part 5 Revision)                            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Yeh file padh ke ek hi baar mein sab kuch revise kar lo! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 1: FUNCTION KYA HOTI HAI?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  Function = reusable code ka block jisko naam deke baar baar use kar sako
+  Input (parameters) lete hain → kuch karte hain → Output (return) dete hain
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 2: FUNCTION KE TYPES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+─────────────────────────────────────────────────────────────────────────────
+TYPE 1: FUNCTION DECLARATION (Named Function)
+─────────────────────────────────────────────────────────────────────────────
+
+  SYNTAX:
+    function functionName(parameter1, parameter2) {
+      return value;
+    }
+
+  TERE CODE SE:
+    function makeTea(typeOfTea) {
+      return `Making ${typeOfTea}`;
+      console.log(test);   // ⚠️ YEH KABHI NAHI CHALEGA! return ke baad ka code unreachable hai!
+    }
+    let teaOrder = makeTea("lemon tea");
+    // teaOrder = "Making lemon tea"
+
+  HOISTING: Function declaration hoist hoti hai! Matlab call pehle, define baad mein bhi kaam karta hai:
+    sayHi();             // ✅ works!
+    function sayHi() { console.log("Hi"); }
+
+─────────────────────────────────────────────────────────────────────────────
+TYPE 2: FUNCTION EXPRESSION
+─────────────────────────────────────────────────────────────────────────────
+
+  SYNTAX:
+    const functionName = function(parameter) {
+      return value;
+    };
+
+  EXAMPLE:
+    const greet = function(name) {
+      return `Hello, ${name}!`;
+    };
+    greet("Rohit");  // "Hello, Rohit!"
+
+  NOT HOISTED: Pehle define karo, phir call karo!
+    greet("Rohit");  // ❌ ERROR! Cannot access 'greet' before initialization
+
+─────────────────────────────────────────────────────────────────────────────
+TYPE 3: ARROW FUNCTION (Modern, Concise!)
+─────────────────────────────────────────────────────────────────────────────
+
+  SYNTAX:
+    const functionName = (params) => expression;
+    // Ya multiple lines ke liye:
+    const functionName = (params) => {
+      // code
+      return value;
+    };
+
+  TERE CODE SE:
+    // Single line, automatic return:
+    const calculateTotal = (price, quantity) => price * quantity;
+
+    // Multiple params, 1 liner:
+    const add = (a, b) => a + b;
+
+    // Single param (parentheses optional):
+    const double = num => num * 2;
+
+    // No params:
+    const greet = () => "Hello!";
+
+  ASSIGNMENT CODE SE:
+    const squareNumbers = (arr) => arr.map((num) => num ** 2);
+    const filterEvenNumbers = (arr) => arr.filter((num) => num % 2 === 0);
+
+─────────────────────────────────────────────────────────────────────────────
+TYPE 4: NESTED FUNCTION (Function andar Function)
+─────────────────────────────────────────────────────────────────────────────
+
+  TERE CODE SE:
+    function orderTea(teaType) {
+      function confirmOrder() {         // inner function!
+        return `Order confirmed for chai`;
+      }
+      return confirmOrder();            // inner function call ki gai
+    }
+
+    let orderConfirmation = orderTea("chai");
+    // "Order confirmed for chai"
+
+─────────────────────────────────────────────────────────────────────────────
+TYPE 5: HIGHER-ORDER FUNCTION (Function jo function lete/return karte hain)
+─────────────────────────────────────────────────────────────────────────────
+
+  DEFINITION: Function that accepts another function as parameter OR returns a function
+
+  A) FUNCTION AS PARAMETER:
+    function makeTea(typeOfTea) {
+      return `maketea: ${typeOfTea}`;
+    }
+
+    function processTeaOrder(teaFunction) {   // function accept kiya!
+      return teaFunction("earl grey");
+    }
+
+    let order = processTeaOrder(makeTea);   // makeTea pass kiya without ()
+    // order = "maketea: earl grey"
+
+  B) FUNCTION RETURNING A FUNCTION:
+    function createTeaMaker(name) {
+      let score = 100;
+      return function(teaType) {       // new function return kiya!
+        return `Making ${teaType} ${name} ${score}`;
+      };
+    }
+
+    let teaMaker = createTeaMaker("hitesh");   // inner function mili
+    let result = teaMaker("green tea");
+    // "Making green tea hitesh 100"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 3: PARAMETERS vs ARGUMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  function makeTea(typeOfTea) {    // typeOfTea = PARAMETER (define karte waqt)
+    return `Making ${typeOfTea}`;
+  }
+  makeTea("lemon tea");            // "lemon tea" = ARGUMENT (call karte waqt)
+
+  DEFAULT PARAMETERS:
+  function greet(name = "Guest") {   // agar koi argument nahi diya to "Guest"
+    return `Hello, ${name}!`;
+  }
+  greet();          // "Hello, Guest!"
+  greet("Rohit");   // "Hello, Rohit!"
+
+  REST PARAMETERS (...):
+  function sum(...numbers) {    // unlimited arguments le sakta hai!
+    return numbers.reduce((a, b) => a + b, 0);
+  }
+  sum(1, 2, 3, 4, 5);  // 15
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 4: SCOPE (Kahan accessible hai variable?)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  GLOBAL SCOPE: Poore code mein accessible
+    let globalVar = "I am global";
+    function test() {
+      console.log(globalVar);  // ✅ accessible
+    }
+
+  FUNCTION/LOCAL SCOPE: Sirf us function ke andar
+    function test() {
+      let localVar = "I am local";
+    }
+    console.log(localVar);  // ❌ ERROR! localVar yahan nahi hai
+
+  BLOCK SCOPE (let/const): Sirf us {} block ke andar
+    if (true) {
+      let blockVar = "I am block scoped";
+    }
+    console.log(blockVar);  // ❌ ERROR!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 QUICK CHEAT SHEET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+| Type              | Syntax                            | Hoisted? |
+|-------------------|-----------------------------------|----------|
+| Function Decl     | function foo() {}                | YES ✅   |
+| Function Express  | const foo = function() {}        | NO ❌    |
+| Arrow Function    | const foo = () => {}             | NO ❌    |
+
+| Concept           | Description                                  |
+|-------------------|----------------------------------------------|
+| Parameter         | Variable name in function definition         |
+| Argument          | Actual value passed when calling             |
+| Default param     | function(x = 10) → fallback value            |
+| Rest param        | function(...args) → collect all as array     |
+| Return            | Function se value bahar nikalna              |
+| Higher-order      | Function jo function le ya return kare       |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  JO TUNE MISS KIYA HOGA - IMPORTANT GAPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) IIFE (Immediately Invoked Function Expression):
+   Function define karo aur turant call karo!
+   (function() {
+     console.log("I run immediately!");
+   })();
+   // Use: private scope banana, avoid global pollution
+
+2) CALLBACK FUNCTIONS:
+   setTimeout → callback ka best example hai
+   setTimeout(() => {
+     sayHello();
+   }, 4000);  // 4 second baad sayHello() chalega
+   console.log("chaicode");  // YEH PEHLE PRINT HOGA! Async hai setTimeout!
+
+3) ARROW FUNCTION aur THIS:
+   Arrow functions ka apna 'this' nahi hota
+   Normal function mein 'this' caller pe depend karta hai
+   Arrow mein 'this' outer scope ka 'this' use karta hai
+
+4) PURE FUNCTION (concept):
+   Same input → always same output
+   No side effects
+   const add = (a, b) => a + b;  // Pure! Hamesha same result
+
+5) FUNCTION OVERLOADING nahi hai JS mein:
+   Same naam se 2 functions define karo → doosra pehle ko overwrite kar dega
+
+6) RETURN KE BAAD CODE NAHI CHALTA:
+   function test() {
+     return "value";
+     console.log("I never run!");  // Dead code!
+   }

@@ -1,0 +1,342 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║       JAVASCRIPT - OOP (Object Oriented Programming) Part 6 Revision      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Yeh file padh ke ek hi baar mein sab kuch revise kar lo! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 1: OBJECT LITERAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION: Curly braces mein key-value pairs
+
+  TERE CODE SE:
+    let car = {
+      make: "Toyota",
+      model: "Camry",
+      year: 2020,
+      start: function () {               // method (function inside object)
+        return `${this.make} car got started in ${this.year}`;
+      },
+    };
+
+    car.start()   // "Toyota car got started in 2020"
+
+  'this' kya hai? → 'this' us object ko refer karta hai jisne method call kiya
+  car.start() → 'this' = car
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 2: CONSTRUCTOR FUNCTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION: Function jo new keyword ke saath call kiya jaye to object banata hai
+
+  TERE CODE SE (contructorFunction.js):
+    function Person(name, age) {
+      this.name = name;
+      this.age = age;
+    }
+
+    let john = new Person("John Doe", 20);
+    // john = { name: "John Doe", age: 20 }
+
+  HOW 'new' WORKS (internally):
+    1. Naya empty object banata hai {}
+    2. 'this' ko us naye object se bind karta hai
+    3. Function run karta hai (properties add hoti hain)
+    4. Object return karta hai
+
+  new LAGANA ZARURI HAI:
+    function Car(make, model) {
+      this.make = make;
+      this.model = model;
+    }
+    let myCar = new Car("Toyota", "Camry");   // ✅ Naya object
+    let myNewCar = Car("Tata", "Safari");     // ❌ undefined! global context mein gaya!
+
+  new.target check karna:
+    function Drink(name) {
+      if (!new.target) {
+        throw new Error("Drink must be called with new keyword");
+      }
+      this.name = name;
+    }
+    let tea = new Drink("tea");    // ✅
+    let coffee = Drink("coffee");  // ❌ Error throw hoga
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 3: CLASS (Modern OOP!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION: Class = blueprint (naksha) se objects banao
+
+  TERE CODE SE:
+    class Vehicle {
+      constructor(make, model) {   // constructor = initialization function
+        this.make = make;
+        this.model = model;
+      }
+
+      start() {                    // method
+        return `${this.model} is a car from ${this.make}`;
+      }
+    }
+
+    let vehOne = new Vehicle("Toyota", "Corolla");
+    vehOne.start();   // "Corolla is a car from Toyota"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 4: 4 PILLARS OF OOP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+─────────────────────────────────────────────────────────────────────────────
+PILLAR 1: INHERITANCE (Virasat - Parent se properties milna)
+─────────────────────────────────────────────────────────────────────────────
+
+  TERE CODE SE:
+    class Vehicle {
+      constructor(make, model) {
+        this.make = make;
+        this.model = model;
+      }
+      start() {
+        return `${this.model} is a car from ${this.make}`;
+      }
+    }
+
+    class Car extends Vehicle {    // 'extends' se Vehicle se inherit kiya!
+      drive() {
+        return `${this.make} : This is an inheritance example`;
+      }
+    }
+
+    let myCar = new Car("Toyota", "Corolla");
+    myCar.start()   // ✅ Vehicle ka method use kar sakta hai!
+    myCar.drive()   // ✅ Apna method bhi hai
+
+  SUPER keyword:
+    class Car extends Vehicle {
+      constructor(make, model, doors) {
+        super(make, model);    // Parent ka constructor call karo
+        this.doors = doors;
+      }
+    }
+
+─────────────────────────────────────────────────────────────────────────────
+PILLAR 2: ENCAPSULATION (Data hide karna - Private banao)
+─────────────────────────────────────────────────────────────────────────────
+
+  DEFINITION: Data aur methods ko ek jagah rakhna aur sensitive data hide karna
+
+  TERE CODE SE:
+    class BankAccount {
+      #balance = 0;     // # = PRIVATE! Bahar se access nahi kar sakte
+
+      deposit(amount) {
+        this.#balance += amount;
+        return this.#balance;
+      }
+
+      getBalance() {
+        return `$ ${this.#balance}`;   // Sirf method se balance dekh sakte hain
+      }
+    }
+
+    let account = new BankAccount();
+    account.deposit(500);       // ✅
+    account.getBalance();       // ✅ "$ 500"
+    account.#balance;           // ❌ ERROR! Private hai!
+
+─────────────────────────────────────────────────────────────────────────────
+PILLAR 3: ABSTRACTION (Complexity hide karna)
+─────────────────────────────────────────────────────────────────────────────
+
+  DEFINITION: User ko sirf zaroori cheez dikhao, andar ki complexity mat dikhao
+
+  TERE CODE SE:
+    class CoffeMachine {
+      start() {
+        // internally bahut kuch hota hai: DB call, filter value etc.
+        return `Starting the machine...`;
+      }
+      brewCoffee() {
+        // complex calculation hai andar
+        return `Brewing coffee`;
+      }
+
+      pressStartButton() {
+        let msgone = this.start();      // User ko simple button press karna hai
+        let msgTwo = this.brewCoffee();
+        return `${msgone} + ${msgTwo}`;
+      }
+    }
+
+    let myMachine = new CoffeMachine();
+    myMachine.pressStartButton();
+    // User ko pata nahi andar kya complex kaam ho raha hai!
+
+─────────────────────────────────────────────────────────────────────────────
+PILLAR 4: POLYMORPHISM (Same naam, alag behavior)
+─────────────────────────────────────────────────────────────────────────────
+
+  DEFINITION: Ek method ka alag class mein alag behavior
+
+  TERE CODE SE:
+    class Bird {
+      fly() {
+        return `Flying....`;
+      }
+    }
+
+    class Penguin extends Bird {
+      fly() {                              // OVERRIDE! Same naam, alag kaam
+        return `Penguins can't fly`;
+      }
+    }
+
+    let bird = new Bird();
+    let penguin = new Penguin();
+    bird.fly()    // "Flying...."
+    penguin.fly() // "Penguins can't fly"  ← SAME METHOD NAME, DIFFERENT OUTPUT!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 5: STATIC METHODS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION: Static method = object banaye bina directly class pe call karo
+
+  TERE CODE SE:
+    class Calculator {
+      static add(a, b) {
+        return a + b;
+      }
+    }
+
+    Calculator.add(2, 3);    // ✅  5 (class pe direct call)
+    // new Calculator().add(2, 3)  // ❌ Static methods instance pe nahi hote!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 6: GETTERS AND SETTERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  getter → property read karte waqt call hota hai
+  setter → property set karte waqt call hota hai
+
+  TERE CODE SE:
+    class Employee {
+      #salary;
+      constructor(name, salary) {
+        if (salary < 0) {
+          throw new Error("Salary cannot be in negative");
+        }
+        this.name = name;
+        this.#salary = salary;
+      }
+
+      get salary() {                        // getter - read karne par
+        return `You are not allowed to see salary`;
+      }
+
+      set salary(value) {                   // setter - set karne par
+        if (value < 0) {
+          console.error("Invalid Salary");
+        } else {
+          this._salary = value;
+        }
+      }
+    }
+
+    let emp = new Employee("Alice", 50000);
+    emp.salary          // "You are not allowed to see salary"  (getter called)
+    emp.salary = 60000  // setter called, validates value
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 7: PROTOTYPES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION: JS mein har object ka ek hidden prototype hota hai jisse wo inherit karta hai
+
+  TERE CODE SE (prototypes.js):
+    let computer = { cpu: 12 };
+    let lenovo = {
+      screen: "HD",
+      __proto__: computer,     // lenovo inherits from computer!
+    };
+    lenovo.cpu    // 12 (lenovo pe nahi hai, prototype chain mein dhundha)
+    lenovo.screen // "HD" (apna hai)
+
+  Object.setPrototypeOf():
+    let genericCar = { tyres: 4 };
+    let tesla = { driver: "AI" };
+    Object.setPrototypeOf(tesla, genericCar);
+    tesla.tyres   // 4 (prototype chain se mila)
+
+  PROTOTYPE METHOD BANANA:
+    function Animal(species) {
+      this.species = species;
+    }
+    Animal.prototype.speak = function() {
+      return `${this.species} makes a sound`;
+    };
+    let dog = new Animal("Dog");
+    dog.speak();   // "Dog makes a sound"
+
+  CUSTOM ARRAY METHOD:
+    Array.prototype.hitesh = function() {
+      return `Custom method ${this}`;
+    };
+    let myArray = [1, 2, 3];
+    myArray.hitesh();  // "Custom method 1,2,3"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 QUICK CHEAT SHEET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+| Concept        | Keyword/Syntax         | Purpose                           |
+|----------------|------------------------|-----------------------------------|
+| Class          | class Name {}          | Blueprint for objects             |
+| Constructor    | constructor(){}        | Initialize object properties      |
+| Instance       | new ClassName()        | Object from class                 |
+| Inheritance    | class A extends B {}   | A inherits from B                 |
+| Super          | super()                | Call parent constructor/method    |
+| Private field  | #fieldName             | Hidden, can't access outside      |
+| Static method  | static method(){}      | Call on class, not instance       |
+| Getter         | get prop(){}           | Custom read behavior              |
+| Setter         | set prop(val){}        | Custom write behavior             |
+| Prototype      | A.prototype.method=fn  | Add method to all instances       |
+
+| OOP Pillar     | Simple Meaning                               |
+|----------------|----------------------------------------------|
+| Inheritance    | Child class gets parent's features           |
+| Encapsulation  | Data hide karo (#private) + group karo      |
+| Abstraction    | Complex andar, simple bahar                  |
+| Polymorphism   | Same method name, different behavior         |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  JO TUNE MISS KIYA HOGA - IMPORTANT GAPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) OBJECT DESTRUCTURING:
+   let { make, model } = car;
+   let { make: brand, model } = car;   // rename bhi kar sakte hain
+   let { make, ...rest } = car;        // rest mein baaki sab
+
+2) OBJECT SPREAD:
+   let updated = { ...car, year: 2024 };  // copy + update
+
+3) hasOwnProperty():
+   car.hasOwnProperty("make")    // true (apni property)
+   car.hasOwnProperty("toString") // false (prototype ki property)
+
+4) Object.keys(), Object.values(), Object.entries():
+   let obj = { a: 1, b: 2, c: 3 };
+   Object.keys(obj)    → ["a", "b", "c"]   (keys ka array)
+   Object.values(obj)  → [1, 2, 3]         (values ka array)
+   Object.entries(obj) → [["a",1],["b",2],["c",3]]  (pairs ka array)
+
+5) INSTANCEOF operator:
+   myCar instanceof Car      // true
+   myCar instanceof Vehicle  // true (inheritance chain check karta hai!)
+   myCar instanceof Array    // false

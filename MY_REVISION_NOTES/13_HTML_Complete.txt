@@ -1,0 +1,319 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║       HTML - Complete Revision (Tags, Forms, Tables, Semantics)           ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Yeh file padh ke ek hi baar mein sab kuch revise kar lo! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 1: HTML KYA HAI?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+HTML = HyperText Markup Language
+  → Web pages ka structure banata hai
+  → Tags se content define karte hain
+  → Browser tags ko dikhata hai (content), tags khud nahi dikhte
+
+BASIC STRUCTURE:
+  <!DOCTYPE html>              ← Browser ko batao: HTML5 hai
+  <html lang="en">             ← Root element, language specify
+    <head>                     ← Page info (title, CSS link, meta)
+      <meta charset="UTF-8" /> ← Character encoding
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Page Title</title>← Browser tab mein dikhne wala title
+    </head>
+    <body>                     ← Visible content yahan
+      <!-- Content here -->
+    </body>
+  </html>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 2: BASIC HTML TAGS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+─────────────────────────────────────────────────────────────────────────────
+HEADINGS (H1-H6)
+─────────────────────────────────────────────────────────────────────────────
+  <h1>Main Heading</h1>     ← Sabse bada (ek page mein sirf 1 h1!)
+  <h2>Sub Heading</h2>      ← SEO ke liye important
+  <h3>Sub-sub heading</h3>
+  ...
+  <h6>Smallest heading</h6>
+
+  TERE CODE SE:
+    <h1 title="chaicode">Lorem ipsum...</h1>
+    → title attribute → hover karne par tooltip show hoti hai!
+
+─────────────────────────────────────────────────────────────────────────────
+TEXT FORMATTING
+─────────────────────────────────────────────────────────────────────────────
+  <p>Paragraph text</p>
+  <strong>Bold important text</strong>  (semantic - important!)
+  <b>Bold text</b>                      (sirf visual)
+  <em>Italic important text</em>        (semantic - emphasis!)
+  <i>Italic text</i>                    (sirf visual)
+  <br>          ← Line break (self-closing)
+  <hr>          ← Horizontal line (self-closing)
+  <code>console.log("hi")</code>  ← Code snippet (tere semantics.html mein!)
+
+─────────────────────────────────────────────────────────────────────────────
+LINKS
+─────────────────────────────────────────────────────────────────────────────
+  <a href="https://chaicode.com">Go to ChaiCode</a>  ← External link
+  <a href="./index.html">Go to index</a>              ← Internal link
+  <a href="#section-id">Jump to section</a>           ← Anchor link
+  <a href="mailto:email@example.com">Email Me</a>     ← Email link
+
+  TERE CODE SE:
+    <a href="https://chaicode.com"> go to chaicode </a>
+    <a href="./index.html">go to index</a>
+
+  ATTRIBUTES:
+    target="_blank"  → Naye tab mein kholo
+    rel="noopener"   → Security ke liye (blank ke saath use karo)
+
+─────────────────────────────────────────────────────────────────────────────
+IMAGES
+─────────────────────────────────────────────────────────────────────────────
+  <img src="./images/hc.png" width="300px" alt="Description">
+
+  ATTRIBUTES:
+    src   → Image ka path ya URL (required)
+    alt   → Alternative text (accessibility + SEO) ← ZARURI!
+    width → Width (pixels ya percentage)
+    height → Height
+
+─────────────────────────────────────────────────────────────────────────────
+LISTS
+─────────────────────────────────────────────────────────────────────────────
+  Unordered List (bullet points):
+  <ul>
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+
+  Ordered List (numbered):
+  <ol>
+    <li>First step</li>
+    <li>Second step</li>
+  </ol>
+
+  Definition List:
+  <dl>
+    <dt>Term</dt>
+    <dd>Definition of the term</dd>
+  </dl>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 3: TABLES (tables.html se)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERE CODE SE:
+  <table>
+    <tr>                          ← Table Row
+      <th>Name</th>              ← Table Header (bold, centered)
+      <th>Email</th>
+      <th>DOB</th>
+    </tr>
+    <tr>
+      <td>Hitesh</td>            ← Table Data (regular cell)
+      <td>h@hitesh.com</td>
+      <td>02/02/2024</td>
+    </tr>
+  </table>
+
+STRUCTURE:
+  <table>   ← Wrapper
+    <thead> ← Header group
+      <tr><th>...</th></tr>
+    </thead>
+    <tbody> ← Body group
+      <tr><td>...</td></tr>
+    </tbody>
+    <tfoot> ← Footer group
+      <tr><td>...</td></tr>
+    </tfoot>
+  </table>
+
+COLSPAN aur ROWSPAN:
+  <td colspan="2">Spans 2 columns</td>
+  <td rowspan="3">Spans 3 rows</td>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 4: FORMS (forms.html se)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERE CODE SE:
+  <form>
+    <label for="email">
+      email:
+      <input placeholder="test" type="text" name="email">
+    </label>
+    <label for="password">
+      password:
+      <input placeholder="enter your password" type="password" name="password">
+    </label>
+    <button type="reset">reset</button>
+  </form>
+
+INPUT TYPES (tere code mein aaye):
+  type="text"     → Regular text
+  type="password" → Hidden text (dots show hote hain)
+  type="email"    → Email format validation
+  type="checkbox" → Tick box (multiple select)
+  type="color"    → Color picker!
+  type="submit"   → Form submit button
+  type="reset"    → Form reset button
+
+AUR TYPES JO MISS KAR SAKTE HO:
+  type="number"   → Sirf numbers
+  type="range"    → Slider
+  type="date"     → Date picker
+  type="file"     → File upload
+  type="radio"    → Radio button (ek hi select)
+  type="hidden"   → Hidden field (user nahi dekh sakta)
+
+SELECT DROPDOWN:
+  <select name="Games">
+    <option value="Cricket">Cricket</option>
+    <option value="Baseball">Baseball</option>
+  </select>
+
+LABEL ka for attribute:
+  <label for="email">Email:</label>
+  <input id="email" type="text">
+  → for aur id match karein → label click karne par input focus hoga!
+
+FORM ATTRIBUTES:
+  action → Data kahan bheja jaye (URL)
+  method → "get" ya "post"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 5: SEMANTIC HTML (semantics.html se)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  Semantic = Meaningful tags jo content ka meaning batayein
+  Non-semantic: <div>, <span> (kuch bhi nahi batate)
+  Semantic: <header>, <nav>, <article> (kya hai batate hain)
+
+TERE CODE SE (semantics.html):
+  <header>
+    <hgroup>
+      <h1>Learn to create websites</h1>
+      <h2>You can learn with hitesh...</h2>
+    </hgroup>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <article>
+    <hgroup>...</hgroup>
+    <section>
+      <p>Content here...</p>
+    </section>
+    <section>
+      <code>console.log("hitesh")</code>
+    </section>
+  </article>
+
+  <footer>
+    <address>add your address here</address>
+    <p>&copy; chaicode 2024</p>  ← &copy; = © symbol
+  </footer>
+
+SEMANTIC TAGS AUR UNKA USE:
+  <header>   → Page ya section ka header (logo, navigation)
+  <nav>      → Navigation links
+  <main>     → Page ka main content (sirf 1)
+  <article>  → Self-contained piece of content (blog post, news)
+  <section>  → Thematically related content group
+  <aside>    → Side content (sidebar, related links)
+  <footer>   → Page ya section ka footer
+  <figure>   → Image ya diagram with caption
+  <figcaption>→ Figure ka caption
+  <time>     → Date/time (datetime attribute machine readable)
+  <address>  → Contact information
+  <code>     → Code snippet
+  <hgroup>   → Heading group (tere code mein tha!)
+
+WHY SEMANTIC HTML?
+  ✅ SEO better hoti hai (Google samajhta hai content)
+  ✅ Accessibility better (screen readers ke liye)
+  ✅ Code readable hota hai
+  ✅ CSS targeting easier
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 QUICK CHEAT SHEET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+| Tag          | Purpose                        | Self-closing? |
+|--------------|--------------------------------|---------------|
+| <h1>-<h6>   | Headings                       | No            |
+| <p>          | Paragraph                      | No            |
+| <a>          | Link                           | No            |
+| <img>        | Image                          | YES           |
+| <br>         | Line break                     | YES           |
+| <hr>         | Horizontal rule                | YES           |
+| <ul>/<ol>   | Unordered/Ordered list         | No            |
+| <li>         | List item                      | No            |
+| <table>      | Table                          | No            |
+| <tr>/<td>/<th>| Row/Data/Header               | No            |
+| <form>       | Form container                 | No            |
+| <input>      | Input field                    | YES           |
+| <button>     | Clickable button               | No            |
+| <label>      | Input label                    | No            |
+| <select>     | Dropdown                       | No            |
+| <option>     | Dropdown option                | No            |
+| <div>        | Generic block container        | No            |
+| <span>       | Generic inline container       | No            |
+| <header>     | Semantic header                | No            |
+| <nav>        | Semantic navigation            | No            |
+| <main>       | Semantic main content          | No            |
+| <article>    | Semantic article               | No            |
+| <section>    | Semantic section               | No            |
+| <footer>     | Semantic footer                | No            |
+| <strong>     | Bold + important               | No            |
+| <em>         | Italic + emphasis              | No            |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  JO TUNE MISS KIYA HOGA - IMPORTANT GAPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) BLOCK vs INLINE elements:
+   Block: <div>, <p>, <h1>, <ul>, <table>, <form> → Full width, new line
+   Inline: <span>, <a>, <img>, <strong>, <em> → Content width, same line
+
+2) HTML ENTITIES (Special characters):
+   &copy;  → ©
+   &amp;   → &
+   &lt;    → <
+   &gt;    → >
+   &nbsp;  → Non-breaking space
+   &mdash; → — (em dash)
+
+3) META TAGS (SEO important!):
+   <meta name="description" content="Page description for search engines">
+   <meta name="keywords" content="HTML, CSS, JS">
+   <meta property="og:title" content="Title for social media">
+
+4) REQUIRED attribute forms mein:
+   <input type="text" required>  → Submission se pehle field fill honi chahiye!
+
+5) PLACEHOLDER vs VALUE:
+   placeholder → Hint text (input empty hone par dikhta hai, clear ho jata hai)
+   value       → Default value (input mein already filled hoga)
+
+6) ACCESSIBILITY (a11y):
+   - img mein alt HAMESHA dena!
+   - label se input link karo (for + id)
+   - Heading hierarchy maintain karo (h1 → h2 → h3)
+   - aria-label for screen readers
+
+7) MULTILINE INPUT:
+   <textarea rows="5" cols="30">Default text</textarea>
+   ← Input type="text" sirf single line hai, textarea multi-line!

@@ -1,0 +1,269 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║       NODE.JS - File System, HTTP Server, Events (Revision)               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Yeh file padh ke ek hi baar mein sab kuch revise kar lo! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 1: NODE.JS KYA HAI?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  Node.js = JavaScript ko browser ke bahar (server pe) run karne ka environment
+  Normally JS browser mein chalta hai
+  Node.js se JS → Server, File System, CLI tools mein bhi chalta hai
+
+  BROWSER JS:    document, window, alert (browser APIs)
+  NODE.JS:       fs (filesystem), http, path, os, events (Node APIs)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 2: HTTP SERVER (server.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERE CODE SE:
+  const http = require("http");   // built-in http module
+  const fs   = require("fs");     // built-in file system module
+  const path = require("path");   // built-in path module
+
+  const port = 3000;
+
+  const server = http.createServer((req, res) => {   // request, response
+    // req = client ka request
+    // res = server ka response
+
+    const filePath = path.join(
+      __dirname,                              // current directory
+      req.url === "/" ? "index.html" : req.url  // "/" → index.html, else URL
+    );
+
+    const extName = String(path.extname(filePath)).toLowerCase(); // .html, .css, .js
+
+    const mimeTypes = {
+      ".html": "text/html",
+      ".css": "text/css",
+      ".js": "text/javascript",
+      ".png": "text/png",
+    };
+
+    const contentType = mimeTypes[extName] || "application/octet-stream"; // default
+
+    fs.readFile(filePath, (err, content) => {    // file padhna (async)
+      if (err) {
+        if (err.code === "ENOENT") {             // ENOENT = file not found
+          res.writeHead(404, { "Content-Type": "text/html" });
+          res.end("404: File Not Found BRooooo");
+        }
+      } else {
+        res.writeHead(200, { "Content-Type": contentType });  // 200 = OK
+        res.end(content, "utf-8");                             // response bhejo
+      }
+    });
+  });
+
+  server.listen(port, () => {
+    console.log(`Server is listening on port ${port}`);
+  });
+
+HOW IT WORKS STEP BY STEP:
+  1. Browser → localhost:3000 request karta hai
+  2. Server request receive karta hai (req.url = "/")
+  3. File path banata hai → index.html
+  4. File padhta hai (fs.readFile)
+  5. File mili → 200 OK + content bheja
+  6. File nahi mili → 404 error bheja
+
+KEY CONCEPTS:
+  __dirname → current file ki directory ka absolute path
+  path.join() → paths safely join karo (OS independent)
+  path.extname() → file extension nikalo (.html, .css etc.)
+  MIME types → browser ko batao content ka type kya hai
+  res.writeHead() → status code aur headers bhejo
+  res.end() → response khatam karo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 3: FILE SYSTEM MODULE - Todo CLI App (todo.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERE CODE SE:
+  const fs = require("fs");
+  const filePath = "./tasks.json";
+
+  // JSON file se tasks padhna:
+  const loadTasks = () => {
+    try {
+      const dataBuffer = fs.readFileSync(filePath);   // synchronous read!
+      const dataJSON = dataBuffer.toString();          // Buffer → String
+      return JSON.parse(dataJSON);                     // String → JS Object
+    } catch (error) {
+      return [];   // file nahi hai to empty array
+    }
+  };
+
+  // Tasks file mein save karna:
+  const saveTasks = (tasks) => {
+    const dataJSON = JSON.stringify(tasks);    // JS Object → String
+    fs.writeFileSync(filePath, dataJSON);      // synchronous write!
+  };
+
+  // Task add karna:
+  const addTask = (task) => {
+    const tasks = loadTasks();
+    tasks.push({ task });       // { task: task } shorthand
+    saveTasks(tasks);
+    console.log("Task addded ", task);
+  };
+
+  // Tasks list karna:
+  const listTasks = () => {
+    const tasks = loadTasks();
+    tasks.forEach((task, index) => console.log(`${index + 1} - ${task.task}`));
+  };
+
+  // CLI se commands lena:
+  const command = process.argv[2];   // node todo.js ADD → "add"
+  const argument = process.argv[3];  // node todo.js add "My Task" → "My Task"
+
+  if (command === "add") {
+    addTask(argument);
+  } else if (command === "list") {
+    listTasks();
+  }
+
+HOW process.argv WORKS:
+  node todo.js add "Buy groceries"
+  process.argv[0] = "node" (Node.js path)
+  process.argv[1] = "todo.js" (file path)
+  process.argv[2] = "add"
+  process.argv[3] = "Buy groceries"
+
+FS METHODS:
+  fs.readFileSync(path)       → Synchronous read (file content as Buffer)
+  fs.writeFileSync(path, data)→ Synchronous write
+  fs.readFile(path, callback) → Async read (better for servers)
+  fs.writeFile(path, data, cb)→ Async write
+  fs.appendFileSync(path, data)→ Append to file (tere logger mein!)
+
+JSON METHODS:
+  JSON.parse(string)     → String → JS Object/Array
+  JSON.stringify(object) → JS Object/Array → String
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 4: EVENTS & EVENTEMITTER (logger.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERE CODE SE:
+  const fs = require("fs");
+  const os = require("os");
+  const EventEmitter = require("events");   // built-in events module
+
+  class Logger extends EventEmitter {       // EventEmitter se inherit kiya
+    log(message) {
+      this.emit("message", { message });    // "message" event fire karo!
+    }
+  }
+
+  const logger = new Logger();
+  const logFile = "./eventlog.txt";
+
+  const logToFile = (event) => {
+    const logMessage = `${new Date().toISOString()} - ${event.message} \n`;
+    fs.appendFileSync(logFile, logMessage);   // file mein likhna (append)
+  };
+
+  logger.on("message", logToFile);   // "message" event par logToFile call hoga
+
+  setInterval(() => {
+    const memoryUsage = (os.freemem() / os.totalmem()) * 100;
+    logger.log(`Current memory usage: ${memoryUsage.toFixed(2)}`);
+  }, 3000);   // har 3 seconds mein
+
+  logger.log("Application started");   // turant ek event fire
+  logger.log("Application event occurred");
+
+HOW IT WORKS:
+  1. logger.log("text") → emit("message", {message: "text"})
+  2. logger.on("message", ...) → handler run hota hai
+  3. Handler file mein append karta hai
+  4. setInterval → har 3 seconds mein memory log hoti hai
+
+EventEmitter KEY METHODS:
+  .emit("eventName", data)       → Event fire karo
+  .on("eventName", handler)      → Event suno (continuous)
+  .once("eventName", handler)    → Sirf ek baar suno
+  .off("eventName", handler)     → Listener remove karo
+  .removeAllListeners("event")   → Sab listeners hata do
+
+OS MODULE METHODS:
+  os.freemem()   → Free RAM (bytes mein)
+  os.totalmem()  → Total RAM (bytes mein)
+  os.platform()  → "win32", "linux", "darwin" etc.
+  os.hostname()  → Computer ka naam
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 QUICK CHEAT SHEET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+| Module  | Use For                     | Import                     |
+|---------|-----------------------------|----------------------------|
+| http    | Web server banana           | require("http")            |
+| fs      | File read/write             | require("fs")              |
+| path    | File paths handle karna     | require("path")            |
+| os      | OS info (RAM, platform)     | require("os")              |
+| events  | Custom events               | require("events")          |
+
+| FS Method            | Type | Use                          |
+|----------------------|------|------------------------------|
+| readFileSync()       | Sync | File padhna (blocking)       |
+| writeFileSync()      | Sync | File likhna (blocking)       |
+| appendFileSync()     | Sync | File mein add karna          |
+| readFile(cb)         | Async| File padhna (non-blocking)   |
+| writeFile(cb)        | Async| File likhna (non-blocking)   |
+
+| HTTP Concept     | Explanation                              |
+|------------------|------------------------------------------|
+| req (request)    | Client se aaya data (URL, body, headers) |
+| res (response)   | Server se bhejna wala data               |
+| writeHead(200)   | Status code set karo                     |
+| res.end(content) | Response bhejo aur connection close karo |
+| MIME type        | Content ka type (.html → text/html)      |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  JO TUNE MISS KIYA HOGA - IMPORTANT GAPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) REMOVE TASK (todo.js mein BUG tha! removeTask function define nahi tha):
+   const removeTask = (taskIndex) => {
+     const tasks = loadTasks();
+     tasks.splice(taskIndex - 1, 1);  // 1-indexed se 0-indexed
+     saveTasks(tasks);
+     console.log("Task removed");
+   };
+
+2) SYNCHRONOUS vs ASYNCHRONOUS:
+   fs.readFileSync() → Blocking (server block ho jata hai, dusre requests wait)
+   fs.readFile() → Non-blocking (server free rahta hai, callback baad mein)
+   → Server mein ASYNC prefer karo!
+
+3) HTTP STATUS CODES:
+   200 → OK (success)
+   201 → Created (naya resource bana)
+   400 → Bad Request (client ki galti)
+   401 → Unauthorized (login nahi kiya)
+   403 → Forbidden (permission nahi)
+   404 → Not Found
+   500 → Internal Server Error
+
+4) ERROR CODES (ENOENT etc.):
+   ENOENT → Error NO ENTry → File/directory not found
+   EACCES → Access denied
+   EEXIST → File already exists
+
+5) .toISOString() → "2024-01-15T10:30:00.000Z" format mein date
+   new Date().toISOString() → current timestamp
+
+6) PROCESS OBJECT (Node.js global):
+   process.argv   → Command line arguments
+   process.env    → Environment variables (API keys etc.)
+   process.exit() → Program band karo
+   process.cwd()  → Current working directory
