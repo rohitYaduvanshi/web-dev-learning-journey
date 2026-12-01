@@ -1,0 +1,306 @@
+================================================================================
+   QUIZ GAME (Projects/Quize_Game/script.js) — HAR LINE KA POORA POSTMORTEM
+================================================================================
+
+Pehle poore project ka flow samajh lo (HTML + CSS + JS kaise jude hain):
+
+1) index.html ke andar 3 alag "screens" hain:
+   - #start-screen  (shuru mein ispe class="screen active" lagi hai)
+   - #quiz-screen   (class="screen" -> CSS mein display: none hai)
+   - #result-screen (class="screen" -> CSS mein display: none hai)
+
+2) style.css ka jaadu (Lines 30-38):
+   .screen        { display: none; }   -> Saari screens by default chhupi rehti hain.
+   .screen.active { display: block; }  -> Sirf WOH screen dikhti hai jispe `active`
+                                          class lagi ho!
+   Isliye JS mein poora page reload nahi hota — JS sirf `.classList.remove("active")`
+   aur `.classList.add("active")` karke screens switch karta hai!
+
+3) <script src="script.js"></script> (index.html line 49):
+   Ye </body> se just pehle laga hai, isliye jab `script.js` chalti hai tab tak
+   poora HTML DOM ban chuka hota hai.
+
+================================================================================
+AB CHALTE HAIN script.js KE HAR BLOCK AUR HAR LINE PAR (Line 1 se Line 178):
+================================================================================
+
+--------------------------------------------------------------------------------
+BLOCK 1: DOM ELEMENTS KO PAKADNA (Lines 1 - 15)
+--------------------------------------------------------------------------------
+Code:
+  Line 2:  const startScreen = document.getElementById("start-screen");
+  Line 3:  const quizScreen = document.getElementById("quiz-screen");
+  Line 4:  const resultScreen = document.getElementById("result-screen");
+  Line 5:  const startButton = document.getElementById("start-btn");
+  Line 6:  const questionText = document.getElementById("question-text");
+  Line 7:  const answersContainer = document.getElementById("answers-container");
+  Line 8:  const currentQuestionSpan = document.getElementById("current-question");
+  Line 9:  const totalQuestionsSpan = document.getElementById("total-questions");
+  Line 10: const scoreSpan = document.getElementById("score");
+  Line 11: const finalScoreSpan = document.getElementById("final-score");
+  Line 12: const maxScoreSpan = document.getElementById("max-score");
+  Line 13: const resultMessage = document.getElementById("result-message");
+  Line 14: const restartButton = document.getElementById("restart-btn");
+  Line 15: const progressBar = document.getElementById("progress");
+
+KYUN LIKHA HAI?
+  JavaScript ko HTML ke tags apne aap nahi dikhte. `document.getElementById("...")`
+  browser se us HTML tag ka reference (address) maang ke ek variable mein store
+  karta hai taaki poori file mein hum inhe baar-baar use kar sakein (text badalne,
+  class lagane, button click sunne ke liye).
+  `const` isliye lagaya kyunki element ka address change nahi hoga (sirf uske
+  andar ka text ya class badlegi).
+
+--------------------------------------------------------------------------------
+BLOCK 2: QUIZ DATA / QUESTIONS BANK (Lines 17 - 63)
+--------------------------------------------------------------------------------
+Code:
+  const quizQuestions = [
+    {
+      question: "What is the capital of France?",
+      answers: [
+        { text: "London", correct: false },
+        ...
+      ],
+    },
+    ...
+  ];
+
+KYUN AUR KAISE KAAM KARTA HAI?
+  - `quizQuestions` ek **Array** `[ ... ]` hai jisme 5 **Objects** `{ ... }` hain.
+  - Index 0 se 4 tak har object ek sawal hai.
+  - Har sawal ke andar 2 cheezein hain:
+    1. `question` -> String (sawal ka text)
+    2. `answers`  -> 4 options ka Array, jisme har option ek object hai:
+       `{ text: "Paris", correct: true }`
+  FUTURE USE CASE:
+    Aaj ye array hardcoded hai; kal ko jab tu API ya Database (MongoDB/JSON) se
+    questions layega, tab bhi data bilkul isi format mein aayega aur neeche ka
+    poora code bina badle kaam karega!
+
+--------------------------------------------------------------------------------
+BLOCK 3: STATE VARIABLES & INITIAL SETUP (Lines 65 - 75)
+--------------------------------------------------------------------------------
+Code:
+  Line 66: let currentQuestionIndex = 0;
+  Line 67: let score = 0;
+  Line 68: let answersDisabled = false;
+
+KYUN HAI YE TEENO? (`let` kyunki inki value game ke beech badlegi!)
+  - `currentQuestionIndex = 0`:
+    Ye track rakhta hai ki abhi user kaunse number ke sawal pe hai (0 = pehla sawal,
+    1 = doosra sawal, ... 4 = aakhri sawal).
+  - `score = 0`:
+    Abhi tak user ne kitne sahi jawab diye.
+  - `answersDisabled = false`:
+    YE BAHUT SMART LOCK (FLAG) HAI! Jab user ek option click karta hai, tab hum
+    1 second rukte hain agla sawal dikhane se pehle. Agar user us 1 second mein
+    jaldi-jaldi 3 baar sahi button dabaa de to score +3 na ho jaye — isliye pehle
+    click ke baad `answersDisabled = true` kar dete hain taaki baaki clicks ignore ho jayein!
+
+Code:
+  Line 70: totalQuestionsSpan.textContent = quizQuestions.length;
+  Line 71: maxScoreSpan.textContent = quizQuestions.length;
+
+KYUN LIKHA?
+  `quizQuestions.length` = 5. HTML mein "Question 1 of 5" aur "out of 5" likha
+  tha. Kal ko tu array mein 10 questions daal dega to JS automatically 5 ki jagah
+  10 dikha dega, HTML edit nahi karni padegi!
+
+Code:
+  Line 74: startButton.addEventListener("click", startQuiz);
+  Line 75: restartButton.addEventListener("click", restartQuiz);
+
+DHAYAN DE:
+  Yahan `startQuiz` likha hai, `startQuiz()` NAHI!
+  - `startQuiz()` likh dete to function page khulte hi TURANT chal jata.
+  - `startQuiz` (bina brackets ke) matlab browser ko function ka naam de diya:
+    "Jab button click ho, TAB is function ko chalana."
+
+--------------------------------------------------------------------------------
+BLOCK 4: startQuiz() FUNCTION (Lines 77 - 87)
+--------------------------------------------------------------------------------
+Code:
+  Line 77: function startQuiz() {
+  Line 79:   currentQuestionIndex = 0;
+  Line 80:   score = 0;
+  Line 81:   scoreSpan.textContent = 0;
+  Line 83:   startScreen.classList.remove("active");
+  Line 84:   quizScreen.classList.add("active");
+  Line 86:   showQuestion();
+  Line 87: }
+
+LINE BY LINE KYA HOTA HAI JAB "Start Quiz" DABATE HAIN:
+  - Lines 79-81: Game reset! Purana score aur question number 0 kar diya aur
+    screen ke upar `Score: 0` likh diya. (Restart ke time ye zaroori hota hai!)
+  - Line 83: Start screen se `"active"` class hatai -> CSS `.screen { display: none; }`
+    use turant chhupa deta hai.
+  - Line 84: Quiz screen pe `"active"` class lagai -> CSS `.screen.active { display: block; }`
+    use screen pe dikha deta hai.
+  - Line 86: `showQuestion()` ko call kiya taaki pehla sawal (index 0) screen pe bhar jaye.
+
+--------------------------------------------------------------------------------
+BLOCK 5: showQuestion() FUNCTION (Lines 89 - 116)
+--------------------------------------------------------------------------------
+Code:
+  Line 91: answersDisabled = false;
+  → Naya sawal aaya hai, isliye clicks wapas allow (unlock) kar diye!
+
+  Line 93: const currentQuestion = quizQuestions[currentQuestionIndex];
+  → Array se current sawal ka object nikala.
+    (Jab `currentQuestionIndex` 0 hai -> pehla object milega).
+
+  Line 95: currentQuestionSpan.textContent = currentQuestionIndex + 1;
+  → Array 0 se ginta hai, par insaan 1 se ginte hain! Isliye `0 + 1 = 1` dikhate hain.
+
+  Line 97: const progressPercent = (currentQuestionIndex / quizQuestions.length) * 100;
+  Line 98: progressBar.style.width = progressPercent + "%";
+  → Progress bar ki width % mein nikal ke CSS style set karta hai:
+    Q1 (index 0): 0/5 * 100 = 0%
+    Q2 (index 1): 1/5 * 100 = 20%
+    Q5 (index 4): 4/5 * 100 = 80%
+    (CSS line 119 pe `transition: width 0.3s ease` hai, isliye bar smoothly aage badhta hai!)
+    NOTE: Agar tu Q1 pe 20% aur Q5 pe 100% chahe to `((currentQuestionIndex + 1) / quizQuestions.length) * 100` kar sakta hai.
+
+  Line 100: questionText.textContent = currentQuestion.question;
+  → `<h2 id="question-text">` ke andar current sawal ka text daal diya.
+
+  Line 102: answersContainer.innerHTML = "";
+  → BAHUT ZAROORI LINE! Naye sawal ke 4 buttons banane se pehle pichle sawal ke
+    4 buttons saaf karta hai. Agar ye line na ho to Q2 par 8 buttons aur Q3 par
+    12 buttons ek ke neeche ek jam hote jayenge!
+
+  Lines 104-115:
+    currentQuestion.answers.forEach((answer) => {
+      const button = document.createElement("button");    // Line 105
+      button.textContent = answer.text;                   // Line 106
+      button.classList.add("answer-btn");                 // Line 107
+      button.dataset.correct = answer.correct;            // Line 110
+      button.addEventListener("click", selectAnswer);     // Line 112
+      answersContainer.appendChild(button);               // Line 114
+    });
+
+  YE LOOP HAR OPTION KE LIYE (4 BAAR) KYA KARTA HAI?
+  - Line 105: Memory mein ek naya `<button></button>` banata hai.
+  - Line 106: Button ke upar option ka naam likhta hai (jaise "Paris").
+  - Line 107: Button pe `"answer-btn"` CSS class lagata hai taaki cream-color
+    card styling aur hover effect mil jaye (`style.css` lines 79-93).
+  - Line 110: `button.dataset.correct = answer.correct;`
+    Ye button ke HTML tag ke andar ek chhupa attribute bana deta hai:
+    `<button data-correct="true">Paris</button>`
+    KYUN? Taaki baad mein jab user click kare, to JS button ko dekhte hi
+    jaan jaye ki ye sahi option hai ya galat!
+    (Dhyan rakh: HTML attributes hamesha STRING hote hain -> boolean `true`
+    automatically string `"true"` ban jata hai!)
+  - Line 112: Naye bane har button pe click listener lagaya (`selectAnswer`).
+  - Line 114: Aakhir mein button ko `<div id="answers-container">` ke andar joda,
+    tabhi wo screen pe dikhai deta hai!
+
+--------------------------------------------------------------------------------
+BLOCK 6: selectAnswer(event) FUNCTION (Lines 118 - 151)
+--------------------------------------------------------------------------------
+Code:
+  Line 120: if (answersDisabled) return;
+  → Guard clause! Agar lock laga hai (`true`), to function yahin band kar do.
+    Double-click se bachata hai.
+
+  Line 122: answersDisabled = true;
+  → Pehla click hote hi turant lock laga do taaki user dusra button na daba paye.
+
+  Line 124: const selectedButton = event.target;
+  → `event` object browser khud bhejta hai jab click hota hai.
+    `event.target` batata hai ki EXACT kaunse `<button>` pe user ne click kiya.
+
+  Line 125: const isCorrect = selectedButton.dataset.correct === "true";
+  → `dataset.correct` string `"true"` ya `"false"` deta hai (Line 110 ki wajah se).
+    Isliye `=== "true"` (quotes mein!) compare karke boolean `true`/`false` banaya.
+
+  Lines 128-134:
+    Array.from(answersContainer.children).forEach((button) => {
+      if (button.dataset.correct === "true") {
+        button.classList.add("correct");
+      } else if (button === selectedButton) {
+        button.classList.add("incorrect");
+      }
+    });
+
+  YE LINES KYA KAR RAHI HAIN?
+  - `answersContainer.children` container ke andar ke saare 4 `<button>` deta hai.
+    (Note: `.children` ek `HTMLCollection` deta hai, `NodeList` nahi — aur
+    `HTMLCollection` pe seedha `.forEach()` nahi chalta! Isliye `Array.from(...)`
+    se use asli Array mein badla gaya hai!)
+  - Loop mein har button check hota hai:
+    1. `if (button.dataset.correct === "true")` -> Jo bhi sahi button hai (chahe
+       user ne galat hi kyun na dabaya ho!), usko GREEN (`correct` class) kar do
+       taaki user ko sahi jawab dikhe!
+    2. `else if (button === selectedButton)` -> Agar user ne jo button dabaya wo
+       sahi nahi tha, to SIRF us clicked button ko RED (`incorrect` class) kar do!
+
+  Lines 136-139:
+    if (isCorrect) {
+      score++;
+      scoreSpan.textContent = score;
+    }
+  → Agar jawab sahi tha to `score` 1 badhao aur screen par upar score update karo.
+
+  Lines 141-150:
+    setTimeout(() => {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < quizQuestions.length) {
+        showQuestion();
+      } else {
+        showResults();
+      }
+    }, 1000);
+
+  YE `setTimeout(..., 1000)` KYUN LAGAYA HAI?
+  - Agar `setTimeout` na ho to green/red rang dikhne se pehle hi agla sawal aa
+    jayega (user dekh hi nahi payega ki sahi tha ya galat!).
+  - `1000` milliseconds = **1 second** ka pause.
+  - 1 second baad `currentQuestionIndex++` (index 1 badhaya):
+    - Agar index abhi bhi `< 5` hai (0, 1, 2, 3, 4) -> `showQuestion()` agla sawal dikhao.
+    - Agar index `5` ho gaya (saare sawal khatam) -> `showResults()` result screen dikhao!
+
+--------------------------------------------------------------------------------
+BLOCK 7: showResults() & restartQuiz() (Lines 153 - 178)
+--------------------------------------------------------------------------------
+Code:
+  Line 153: function showResults() {
+  Line 154:   quizScreen.classList.remove("active");
+  Line 155:   resultScreen.classList.add("active");
+  Line 157:   finalScoreSpan.textContent = score;
+  Line 159:   const percentage = (score / quizQuestions.length) * 100;
+  Lines 161-171: if / else if / else ladder
+  Line 172: }
+
+KYA HO RAHA HAI?
+  - Quiz screen chhupai (`remove("active")`), Result screen dikhai (`add("active")`).
+  - Final score set kiya (jaise `4 out of 5`).
+  - Percentage nikali: `(4 / 5) * 100 = 80`.
+  - Percentage ke hisaab se alag message dikhaya (100% -> Genius, >=80% -> Great job, etc.).
+
+Code:
+  Line 174: function restartQuiz() {
+  Line 175:   resultScreen.classList.remove("active");
+  Line 177:   startQuiz();
+  Line 178: }
+
+KYA HO RAHA HAI?
+  - Result screen chhupai aur seedha `startQuiz()` call kar diya — kyunki
+    `startQuiz()` pehle se hi `score = 0`, `currentQuestionIndex = 0`, aur
+    `quizScreen.classList.add("active")` sab kuch kar raha hai! (Code Reuse / DRY!)
+
+================================================================================
+CHHOTI SI CORRECTION / TIP (Tu Seekh Raha Hai Isliye Note Kar Le):
+================================================================================
+1) Line 127 comment mein likha hai: "NodeList returned by answersContainer.children"
+   Asli mein `answersContainer.children` ek **HTMLCollection** return karta hai
+   (NodeList nahi — `querySelectorAll` NodeList deta hai). Logic bilkul sahi hai
+   kyunki `HTMLCollection` pe `.forEach` nahi chalta, isliye `Array.from()` lagana
+   bilkul right decision tha!
+
+2) Line 97 progress bar:
+   `(currentQuestionIndex / quizQuestions.length) * 100` se Q1 par 0% aur Q5 par
+   80% dikhta hai. Agar chahe to Q1 par 20% aur Q5 par 100% dikhane ke liye
+   `((currentQuestionIndex + 1) / quizQuestions.length) * 100` kar sakta hai.
+================================================================================

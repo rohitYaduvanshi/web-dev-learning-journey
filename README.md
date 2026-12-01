@@ -55,6 +55,9 @@ code+files/
 │   ├── part9_adv/                  # Advanced: Async, Closures, Modules
 │   └── Exception_HandlingPart-10/  # try/catch, finally, throw, Custom Errors
 │
+├── 📁 Projects/                    # New Practice Projects
+│   └── Quize_Game/                 # Interactive Quiz Game + Line-by-Line Guide
+│
 ├── 📁 js-projects/                 # JavaScript Mini Projects
 │   ├── 01-todo-app/                # ✅ Todo App (CRUD + LocalStorage)
 │   ├── 02-weather-app/             # 🌤️ Weather App (API Fetch)
