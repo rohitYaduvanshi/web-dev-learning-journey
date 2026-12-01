@@ -24,7 +24,7 @@ let isLoggedin = false;
 
 //object
 let teaTypes = ["lemon tea", "orange tea", "oolong tea"];
-let user = { firstname: "hitesh", lastname: "choudhary" };
+let user = { firstname: "Rohit", lastname: "choudhary" };
 
 let getScore = score;
 

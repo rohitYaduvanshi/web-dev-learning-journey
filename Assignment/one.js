@@ -98,7 +98,7 @@ Task 1: Using this in Objects
 
 Create an object person with a method introduce() that uses this
 
-additionally add properties of name & age that will result in Hi, my name is Hitesh and I am 19.5 years old on calling introduce()
+additionally add properties of name & age that will result in Hi, my name is Rohit and I am 19.5 years old on calling introduce()
 
 
 

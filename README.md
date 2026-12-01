@@ -49,10 +49,11 @@ code+files/
 │   ├── part3/                      # Loops & Iteration
 │   ├── part4/                      # Functions & Scope
 │   ├── part5/                      # Arrays & Methods
-│   ├── part6/                      # Objects & OOP
-│   ├── part7/                      # DOM Manipulation
-│   ├── part8/                      # Events & Browser APIs
-│   └── part9_adv/                  # Advanced: Async, Closures, Modules
+│   ├── part6/                      # Objects, OOP & Prototypes
+│   ├── part7/                      # Basic DOM Setup
+│   ├── part8/                      # DOM, BOM, Events + DOM Master Guide
+│   ├── part9_adv/                  # Advanced: Async, Closures, Modules
+│   └── Exception_HandlingPart-10/  # try/catch, finally, throw, Custom Errors
 │
 ├── 📁 js-projects/                 # JavaScript Mini Projects
 │   ├── 01-todo-app/                # ✅ Todo App (CRUD + LocalStorage)
@@ -90,7 +91,8 @@ code+files/
     ├── 11_TailwindCSS.txt
     ├── 12_CSS_Complete.txt
     ├── 13_HTML_Complete.txt
-    └── 14_CSS_Responsive_Grid_Navbar_Bootstrap.txt
+    ├── 14_CSS_Responsive_Grid_Navbar_Bootstrap.txt
+    └── 15_JS_Exception_Handling.txt
 ```
 
 ---
@@ -198,7 +200,7 @@ Next: React.js → Databases → Full Stack Apps 🔜
 
 **Rohit Kumar**
 - 📧 Email: rohitkumarpc79@gmail.com
-- 💻 GitHub: [@rohitkumar](https://github.com)
+- 💻 GitHub: [@rohitYaduvanshi](https://github.com/rohitYaduvanshi)
 
 ---
 

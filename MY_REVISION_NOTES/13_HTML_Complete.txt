@@ -116,8 +116,8 @@ TERE CODE SE:
       <th>DOB</th>
     </tr>
     <tr>
-      <td>Hitesh</td>            ← Table Data (regular cell)
-      <td>h@hitesh.com</td>
+      <td>Rohit</td>            ← Table Data (regular cell)
+      <td>h@Rohit.com</td>
       <td>02/02/2024</td>
     </tr>
   </table>
@@ -201,7 +201,7 @@ TERE CODE SE (semantics.html):
   <header>
     <hgroup>
       <h1>Learn to create websites</h1>
-      <h2>You can learn with hitesh...</h2>
+      <h2>You can learn with Rohit...</h2>
     </hgroup>
     <nav>
       <ul>
@@ -217,7 +217,7 @@ TERE CODE SE (semantics.html):
       <p>Content here...</p>
     </section>
     <section>
-      <code>console.log("hitesh")</code>
+      <code>console.log("Rohit")</code>
     </section>
   </article>
 

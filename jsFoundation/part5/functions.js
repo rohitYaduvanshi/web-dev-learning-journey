@@ -61,6 +61,6 @@ function createTeaMaker(name) {
   };
 }
 
-let teaMaker = createTeaMaker("hitesh");
+let teaMaker = createTeaMaker("Rohit");
 let result = teaMaker("green tea");
 console.log(result);

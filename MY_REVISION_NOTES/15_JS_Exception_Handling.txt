@@ -1,0 +1,173 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║       JAVASCRIPT - EXCEPTION HANDLING (Part 10 Revision)                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Tere naye folder `jsFoundation/Exception_HandlingPart-10/` ke saare concepts
+(try/catch/finally, throw, Error types, Custom Errors, Async error handling)
+ek jagah simple language mein! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 1: EXCEPTION / ERROR HANDLING KYUN ZAROORI HAI?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFINITION:
+  Program chalte waqt agar koi unexpected error aa jaye (network fail, galat
+  input, undefined pe method call), to bina error handling ke poora JS program
+  wahin CRASH hoke ruk jata hai.
+  Exception Handling (try...catch) se hum error ko pakad (catch) lete hain,
+  user ko clean message dikhate hain, aur app chalti rehti hai.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 2: try ... catch ... finally SYNTAX & FLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  try {
+    // Risky code: yahan error aa sakta hai
+  } catch (error) {
+    // Sirf tab chalega jab try block mein error aaye
+    // `error.name`    -> Error ka type (e.g. "TypeError", "Error")
+    // `error.message` -> Insano ke padhne layak message
+  } finally {
+    // HAMESHA chalega (error aaye ya na aaye) - Cleanup ke liye!
+  }
+
+TERE CODE SE (`Using try...catch.js`):
+  try {
+    let res = 10 / 0;
+    if (!isFinite(res)) {
+      throw new Error("Cannot divide by zero.");
+    }
+    console.log(res);
+  } catch (error) {
+    console.error("Error occurred: ", error.message);
+  } finally {
+    console.log("Execution completed");
+  }
+
+KYUN LIKHA `!isFinite(res)`?
+  JS mein `10 / 0` crash nahi karta — woh `Infinity` deta hai!
+  Isliye tune manually `isFinite(res)` check karke `throw new Error(...)` kiya.
+
+FUTURE USE CASE:
+  - Loading spinner band karna (`finally { setLoading(false); }`)
+  - Database/file connection close karna (`finally`)
+  - JSON.parse(userData) ko crash hone se bachana (`try/catch`)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 3: JAVASCRIPT KE BUILT-IN ERROR TYPES (types.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) SyntaxError:
+   Code likhne ke grammar mein galti (bracket/quote bhool gaye):
+   console.log("Hello Rohit"   // Missing ) -> Code run hone se pehle hi fail!
+   NOTE: SyntaxError ko `try...catch` catch NAHI kar sakta (parse time pe hota hai).
+
+2) ReferenceError:
+   Aisa variable use karna jo declare hi nahi hua:
+   console.log(x);             // ReferenceError: x is not defined
+
+3) TypeError:
+   Galat data type pe operation karna:
+   let num = 5;
+   num.toUpperCase();          // TypeError: num.toUpperCase is not a function
+   [2, 5, 6].sort(3);          // TypeError: sort() ko function chahiye, number nahi!
+
+4) RangeError:
+   Value allowed range se bahar ho:
+   let arr = Array(-1);        // RangeError: Invalid array length
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 4: CUSTOM ERRORS BANANA (CustomErrors.js & type_02.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Bade projects mein hum `Error` class ko `extend` (inherit) karke apne error
+types banate hain (jaise `ValidationError`, `AuthError`, `DatabaseError`):
+
+  class ValidationError extends Error {
+    constructor(message) {
+      super(message);                // Parent Error class ka message set karo
+      this.name = "ValidationError"; // Default "Error" ki jagah apna naam do
+    }
+  }
+
+  function validateInput(input) {
+    if (input < 0) {
+      throw new ValidationError("Input must be a positive number");
+    }
+    return "Valid input";
+  }
+
+  try {
+    validateInput(-5);
+  } catch (error) {
+    if (error instanceof ValidationError) {
+      console.log(`Validation issue -> ${error.message}`);
+    } else {
+      console.log(`Unknown error -> ${error.message}`);
+    }
+  }
+
+FUTURE USE CASE:
+  Backend APIs (Node.js/Express) mein alag HTTP status code bhejne ke liye:
+  - `ValidationError` -> 400 Bad Request
+  - `NotFoundError`   -> 404 Not Found
+  - `AuthError`       -> 401 Unauthorized
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 SECTION 5: ASYNC / AWAIT KE SAATH try...catch (Advanced_try...catch.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  async function fetchData() {
+    try {
+      let res = await fetch("https://api.example.com/data");
+      if (!res.ok) {
+        throw new Error(`HTTP error! Status: ${res.status}`);
+      }
+      let d = await res.json();
+      console.log(d);
+    } catch (error) {
+      console.log("Error fetching data: ", error.message);
+    }
+  }
+
+⚠️ IMPORTANT GAP (fetch ke baare mein):
+  `fetch()` agar 404 ya 500 error de to promise REJECT nahi karta (catch mein nahi jata)!
+  Sirf internet band hone pe reject karta hai. Isliye `if (!res.ok) throw new Error(...)`
+  likhna zaroori hota hai!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️ TERE CODE (Exception_HandlingPart-10/) MEIN JO GALTIAN MILEEN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1) `types.js`:
+   Line 7 pe `console.log("Hello Rohit"` mein closing `)` missing hai, isliye poori
+   file SyntaxError pe ruk jayegi aur neeche ke examples run hi nahi honge.
+   (Aur line 11 pe comment duplicate hai).
+
+2) `CustomErrors.js` (Example 2, lines 72-80):
+   Function ka naam banaya `CheckConditions` (with 's'), lekin prototype set kiya
+   aur `new CheckCondition(...)` call kiya (without 's' — jo Example 1 wali class thi)!
+   Plus `this.msg = msg` ki jagah `this.message = msg` hona chahiye Error object mein.
+
+3) `TypeError.js` (lines 25-26):
+   `Asc: (a, b)=> a => b` likha hai — arrow function galat hai!
+   Sahi comparator: `Asc: (a, b) => a - b` aur `Dsc: (a, b) => b - a`.
+
+4) `Using try...catch.js` (line 103):
+   Top-level pe `throw new Error("Error message")` bina `try...catch` ke likha hai,
+   to file chalte waqt yahin crash karegi.
+
+5) `type_02.js` (line 48 comment):
+   "The Finally Block can also override the message of the catch block" —
+   `finally` sirf tab override karta hai jab `finally` khud `return` kare ya naya error `throw` kare!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 QUICK CHEAT SHEET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  try { ... }                 → Risky code rakho
+  catch (err) { ... }         → Error pakdo (`err.name`, `err.message`, `err.stack`)
+  finally { ... }             → Cleanup (hamesha chalta hai)
+  throw new Error("msg")      → Khud ka error feko
+  class MyErr extends Error   → Custom error type banao
+  if (!res.ok) throw ...      → fetch() 404/500 pakadne ke liye zaroori

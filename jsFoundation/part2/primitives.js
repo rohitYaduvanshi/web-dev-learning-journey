@@ -24,16 +24,16 @@ let lastname = undefined;
 
 let myString = "hello";
 let myStringOne = "Hola";
-let username = "hitesh";
+let username = "Rohit";
 
-let oldGreet = myString + " " + "hitesh";
+let oldGreet = myString + " " + "Rohit";
 // console.log(oldGreet);
 
 let greetMessage = `Hello ${username} !`;
 let demoOne = `Value is ${2 * 2}`;
 // console.log(demoOne);
 
-let sm1 = Symbol("hitesh");
-let sm2 = Symbol("hitesh");
+let sm1 = Symbol("Rohit");
+let sm2 = Symbol("Rohit");
 
 console.log(sm1);

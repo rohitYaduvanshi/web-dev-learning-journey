@@ -1,0 +1,110 @@
+Javascript Error and Exceptional Handling
+
+JavaScript error and exception handling helps developers control what happens when something goes wrong during program execution. 
+It ensures the application continues running smoothly while providing useful feedback for debugging.
+
+Uses try and catch to detect and handle runtime errors safely.
+throw allows creating custom error messages for better clarity.
+finally runs cleanup code regardless of whether an error occurs.
+
+
+-->  JavaScript Error
+In JavaScript, an error is a problem that prevents the code from running as expected. 
+Errors can occur during development or while the application is running, causing the program to stop executing properly. 
+There are different types of errors in JavaScript.
+
+-->  Types of Errors in JavaScript
+Go to the types.js file...
+
+Exception Handling in JavaScript
+Exception handling in JavaScript refers to the process of dealing with errors (exceptions) that occur during the execution of a program. JavaScript provides some mechanisms to catch, handle, and recover from error instead of letting the error stop the program. The most common approach is using try...catch blocks.
+
+Handling Errors Using try...catch
+The try...catch statement
+
+Try Block: You place code that may potentially throw an error here.
+Catch Block: This block executes if an error occurs in the try block.
+finally Block: The code inside this block will always run, whether an error occurred or not.
+
+
+Syntax
+
+try {
+  // Code that may throw an error
+} catch (error) {
+  // Code to handle the error
+} finally {
+  // Optional: Code that runs regardless of success or error
+}
+
+=====================================================================
+
+
+
+Benefits of Exception Handling
+Graceful Degradation: If the error occurs, then also the program keeps on running smoothly.
+Error Logging: It helps by recording error details, making it easier to find and fix problems.
+Prevents Crashes: It ensures the app doesn't completely stop working when something goes wrong.
+
+
+Best Practices for Error Handling
+Catch Specific Errors: Handle specific error types if possible.
+Use finally for Cleanup: Ensure resources are released or closed.
+Avoid Silent Failures: Always log or handle errors appropriately.
+Use Custom Errors: Provide meaningful error messages.
+
+
+JavaScript uses throw to create custom errors and try...catch to handle them, preventing the program from crashing. The finally block ensures that code runs after error handling, regardless of success or failure.
+
+throw: Creates custom errors and stops code execution.
+try...catch: Catches and handles errors to prevent crashes.
+finally: Runs code after try and catch, regardless of errors.
+Custom Errors: Create custom error types by extending the Error class.
+
+
+
+In this article, we will learn to create custom errors with some examples.
+
+Errors represent the state of being wrong in condition. Javascript handles a predefined set of errors by itself but if you want to create your own error handling mechanism you can do that with custom errors functionality available in javascript.
+
+We make use of the OOPS concept called an inheritance to implement custom errors. All the types of standard errors like RangeError, TypeError, etc inherit a main class called Error, which looks as follows:
+
+Syntax of Error Class Instance:
+
+new Error(msg , filename , lineno);
+where:
+
+msg: The error message.
+filename: The file where the error occurs.
+lineno: line number of the error.
+The Error class consists of properties like name, message, filename, and methods like captureStackTrace, and toString. But again it is different in different browsers.
+
+You can use this error class to construct your own error object prototype which is called as custom error.
+
+Custom errors can be constructed in two ways, which are:
+
+Class constructor extending error class.
+Function constructor inheriting error class.
+Class constructor extending error class: Here we define a class that extends the error class,
+
+Syntax:
+
+class  CustomErrorName extends Error{
+    constructor ( ){
+        super( )
+    }
+    ...
+}
+
+
+
+This JavaScript exception invalid Array.prototype.sort argument occurs if the parameter of Array.prototype.sort() is not from either undefined or a function which sorts accordingly.
+
+Message:
+
+TypeError: argument is not a function object (Edge)
+TypeError: invalid Array.prototype.sort argument (Firefox)
+Error Type:
+
+TypeError
+Cause of the Error: The argument is passed to the sort() method should be either undefined or a function which compares its operands.

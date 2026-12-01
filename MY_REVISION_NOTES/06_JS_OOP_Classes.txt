@@ -284,11 +284,11 @@ DEFINITION: JS mein har object ka ek hidden prototype hota hai jisse wo inherit 
     dog.speak();   // "Dog makes a sound"
 
   CUSTOM ARRAY METHOD:
-    Array.prototype.hitesh = function() {
+    Array.prototype.Rohit = function() {
       return `Custom method ${this}`;
     };
     let myArray = [1, 2, 3];
-    myArray.hitesh();  // "Custom method 1,2,3"
+    myArray.Rohit();  // "Custom method 1,2,3"
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📝 QUICK CHEAT SHEET

@@ -40,8 +40,8 @@ DEFINITION:
     const variableName = value;
 
   EXAMPLE (tere code se):
-    const username = "hiteshdotcom";
-    username = "hitesh";   // ❌ ERROR! const ko reassign NAHI kar sakte!
+    const username = "Rohitdotcom";
+    username = "Rohit";   // ❌ ERROR! const ko reassign NAHI kar sakte!
 
   REAL LIFE ANALOGY:
     const = pen se likha hua naam → ek baar likha to hamesha ke liye
@@ -101,8 +101,8 @@ PRIMITIVE DATA TYPES (7 types)
 7) SYMBOL
    - Unique identifier banata hai, hamesha alag hota hai
    - Example:
-     let sm1 = Symbol("hitesh");
-     let sm2 = Symbol("hitesh");
+     let sm1 = Symbol("Rohit");
+     let sm2 = Symbol("Rohit");
      console.log(sm1 === sm2);  // FALSE! Dono alag hain despite same string
 
 ─────────────────────────────────────────────────────────────────────────────
@@ -112,10 +112,10 @@ NON-PRIMITIVE (Reference Types)
 1) OBJECT
    - Key-value pairs store karta hai
    - Example:
-     let user = { firstname: "hitesh", lastname: "choudhary" };
+     let user = { firstname: "Rohit", lastname: "choudhary" };
      // Access: user.firstname  ya  user["firstname"]
      // Object keys jinka naam special ho:
-     const username = { "first name": "hitesh" };  // access: username["first name"]
+     const username = { "first name": "Rohit" };  // access: username["first name"]
 
 2) ARRAY
    - Ordered list of values

@@ -1,0 +1,80 @@
+<html>
+<body>
+    <h2>GeeksforGeeks</h2>
+    <!-- Finding the HTML Elements by their Id in DOM -->
+    <p id="intro">
+        A Computer Science portal for geeks.
+    </p>
+    <p>
+        This example illustrates the <b>getElementById</b> method.
+    </p>
+    <p id="demo"></p>
+    <script>
+        const element = document.getElementById("intro");
+        document.getElementById("demo").innerHTML =
+            "GeeksforGeeks introduction is: " + element.innerHTML;
+    </script>
+</body>
+</html>
+
+// Example : This describes the representation of the HTML elements in the tree structure.
+
+{/* <table>
+    <ROWS>
+        <tr>
+            <td>Car</td>
+            <td>Scooter</td>
+        </tr>
+        <tr>
+            <td>MotorBike</td>
+            <td>Bus</td>
+        </tr>
+    </ROWS>
+</table> */}
+
+
+ <!-- Understanding HTML Table Structure through DOM
+ This image visually represents how <table> contains <tr> (rows), which contain <td> (cells), and how each cell can hold content like "Car",
+  "Scooter", etc., making it a clear example of HTML DOM structure for tables.
+
+ Misunderstandings About the DOM 
+It is not a binary description where it does not define any binary source code in its interfaces.
+It is not used to describe objects in XML or HTML whereas the DOM describes XML and HTML documents as objects.
+It is not represented by a set of data structures; it is an interface that specifies object representation.
+It does not show the criticality of objects in documents i.e it doesn't have information about which object in the document is appropriate to the context and which is not.
+  -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label>Enter Value 1: </label>
+    <input type="text" id="val1"/>
+    <br/>
+    <br/>
+    <label>Enter Value 2: </label>
+    <input type=".text" id="val2" />
+    <br />
+    <button onclick="getAdd()">Click To Add</button>
+    <p id="result"></p>
+    <script type="text/javascript">
+        function getAdd() {
+            //  Fetch the value of input with id val1
+            const num1 = Number(document.getElementById("val1").value);
+            //  Fetch the value of input with id val2
+            const num2 = Number(document.getElementById("val2").value);
+            const add = num1+num2;
+            console.log(add);
+            // Display the result in paragraph using dom
+            document.getElementById("result").innerHTML = "Addition : " + add;
+            // Changes the color of paragraph tag with red
+            document.getElementById("result").style.color = "red"
+        }
+    </script>
+</body>
+</html>
+

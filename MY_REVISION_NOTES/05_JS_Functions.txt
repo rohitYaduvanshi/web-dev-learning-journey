@@ -126,9 +126,9 @@ TYPE 5: HIGHER-ORDER FUNCTION (Function jo function lete/return karte hain)
       };
     }
 
-    let teaMaker = createTeaMaker("hitesh");   // inner function mili
+    let teaMaker = createTeaMaker("Rohit");   // inner function mili
     let result = teaMaker("green tea");
-    // "Making green tea hitesh 100"
+    // "Making green tea Rohit 100"
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🔵 SECTION 3: PARAMETERS vs ARGUMENTS

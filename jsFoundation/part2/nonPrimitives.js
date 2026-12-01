@@ -1,5 +1,5 @@
 const username = {
-  "first name": "hitesh",
+  "first name": "Rohit",
   isLoggedin: true,
 };
 
@@ -16,7 +16,7 @@ let today = new Date();
 
 // Array
 
-let anotherUser = ["hitesh", true];
+let anotherUser = ["Rohit", true];
 
 // console.log(anotherUser[0]);
 

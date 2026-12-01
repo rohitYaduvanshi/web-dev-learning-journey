@@ -4,8 +4,8 @@ gameName = "batman";
 
 console.log(gameName);
 
-const username = "hiteshdotcom";
+const username = "Rohitdotcom";
 
-username = "hitesh";
+username = "Rohit";
 
 console.log(username);

@@ -24,14 +24,14 @@ Animal.prototype.speak = function () {
   return `${this.type} makes a sound`;
 };
 
-Array.prototype.hitesh = function () {
+Array.prototype.Rohit = function () {
   return `Custom method ${this}`;
 };
 
 let myArray = [1, 2, 3];
-// console.log(myArray.hitesh());
+// console.log(myArray.Rohit());
 let myNewArray = [1, 2, 3, 4, 5, 6];
-// console.log(myNewArray.hitesh());
+// console.log(myNewArray.Rohit());
 
 class Vehicle {
   constructor(make, model) {

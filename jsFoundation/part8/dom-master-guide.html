@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Master Guide - Basic se Advanced (Rohit)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+      body {
+        background: #0f172a;
+        color: #e2e8f0;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px;
+        line-height: 1.6;
+      }
+      h1 {
+        color: #38bdf8;
+        text-align: center;
+      }
+      .subtitle {
+        text-align: center;
+        color: #94a3b8;
+        margin-bottom: 28px;
+      }
+      .card {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 18px;
+        margin-bottom: 20px;
+      }
+      .card h2 {
+        color: #fbbf24;
+        margin-top: 0;
+        font-size: 1.15rem;
+      }
+      button {
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin: 4px 4px 4px 0;
+        font-size: 0.95rem;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      button.danger {
+        background: #dc2626;
+      }
+      input {
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid #475569;
+        background: #0f172a;
+        color: #fff;
+        margin-right: 6px;
+      }
+      .highlight {
+        background: #facc15;
+        color: #0f172a;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-weight: 700;
+      }
+      .box {
+        padding: 10px;
+        margin-top: 10px;
+        border: 1px dashed #475569;
+        border-radius: 6px;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      li {
+        margin: 6px 0;
+        cursor: pointer;
+      }
+      .selected-item {
+        color: #4ade80;
+        font-weight: bold;
+      }
+    </style>
+
+    <!--
+      ========================================================================
+      SCRIPT TAG YAHAN (<head> ke andar) KYUN LAGATE HAIN YA BODY KE END MEIN?
+      ========================================================================
+      1) Agar <head> mein <script src="..."> bina `defer` ke likhoge, to JS
+         HTML banne se PEHLE chal jayega -> document.getElementById(...) `null` dega!
+      2) `defer` lagane se browser HTML ko parse karta rehta hai aur JS background
+         mein download hoti hai, aur HTML poora load hone ke BAAD script chalti hai.
+      3) Ya phir </body> se just pehle <script src="..."> lagao (tab bhi safe hai).
+      ========================================================================
+    -->
+    <script defer src="./dom-master-guide.js"></script>
+  </head>
+  <body>
+    <h1>DOM Master Guide (Basic to Practical)</h1>
+    <p class="subtitle">
+      Har button dabao aur sath-sath <code>dom-master-guide.js</code> padho + Browser Console (F12) kholo!
+    </p>
+
+    <!-- STEP 1: SELECTING & CHANGING TEXT / HTML -->
+    <section class="card" id="step-1">
+      <h2>1. Element Select karna & Text/HTML Badalna</h2>
+      <p id="statusText">Original text: Abhi button click nahi hua.</p>
+      <button id="changeTextBtn">Text Badlo (textContent)</button>
+      <button id="changeHtmlBtn">HTML Badlo (innerHTML)</button>
+    </section>
+
+    <!-- STEP 2: INPUT VALUE READ KARNA (MINI CALCULATOR) -->
+    <section class="card" id="step-2">
+      <h2>2. Input se Value Lena (.value) + Validation</h2>
+      <input type="number" id="num1" placeholder="Number 1" />
+      <input type="number" id="num2" placeholder="Number 2" />
+      <button id="addBtn">Add Karo</button>
+      <p id="addResult">Result yahan dikhega</p>
+    </section>
+
+    <!-- STEP 3: STYLES & CSS CLASSES (classList) -->
+    <section class="card" id="step-3">
+      <h2>3. Style & classList (add / remove / toggle)</h2>
+      <p id="themePara">Mujhe highlight ya reset kar sakte ho.</p>
+      <button id="toggleClassBtn">Highlight Toggle Karo</button>
+    </section>
+
+    <!-- STEP 4: CREATE & REMOVE ELEMENTS + DOM TRAVERSAL -->
+    <section class="card" id="step-4">
+      <h2>4. Naya Element Banana (createElement) & Hatana (remove)</h2>
+      <input type="text" id="taskInput" placeholder="Naya task likho..." />
+      <button id="addTaskBtn">Task Add Karo</button>
+      <button id="removeLastBtn" class="danger">Last Task Hatao</button>
+      <ul id="taskList">
+        <li>HTML Revise karna</li>
+        <li>CSS Flexbox practice</li>
+      </ul>
+    </section>
+
+    <!-- STEP 5: EVENT DELEGATION & data-* ATTRIBUTES -->
+    <section class="card" id="step-5">
+      <h2>5. Event Delegation & data-id (Real Cart / List Pattern)</h2>
+      <p>Kisi bhi product button pe click karo (sirf 1 listener parent pe laga hai):</p>
+      <div id="productContainer" class="box">
+        <button class="buy-btn" data-id="101" data-name="Chai Cup">Buy Chai Cup (₹199)</button>
+        <button class="buy-btn" data-id="102" data-name="JS Notebook">Buy JS Notebook (₹299)</button>
+        <button class="buy-btn" data-id="103" data-name="Sticker Pack">Buy Sticker Pack (₹99)</button>
+      </div>
+      <p id="cartOutput">Selected product yahan dikhega</p>
+    </section>
+
+    <!-- STEP 6: FORM SUBMIT & preventDefault() -->
+    <section class="card" id="step-6">
+      <h2>6. Form Handling & e.preventDefault()</h2>
+      <form id="loginForm">
+        <input type="text" id="usernameInput" placeholder="Apna naam likho" />
+        <button type="submit">Submit Form</button>
+      </form>
+      <p id="formOutput"></p>
+    </section>
+
+    <!-- STEP 7: CUSTOM EVENTS (Modules ke beech baat karna) -->
+    <section class="card" id="step-7">
+      <h2>7. Custom Events (dispatchEvent) + Live Window Info (BOM)</h2>
+      <button id="levelUpBtn">Points +50 (5 baar dabao = Level Up)</button>
+      <p id="pointsOutput">Points: 0</p>
+      <p id="windowSizeOutput" style="color: #94a3b8; font-size: 0.9rem;"></p>
+    </section>
+  </body>
+</html>

@@ -56,13 +56,13 @@ EXAMPLE - Private counter:
 
 TERE CODE SE (thisContext.js):
   const person = {
-    name: "Hitesh",
+    name: "Rohit",
     greet() {
       console.log(`Hi, I am ${this.name}`);
     },
   };
 
-  person.greet();         // "Hi, I am Hitesh"  → this = person ✅
+  person.greet();         // "Hi, I am Rohit"  → this = person ✅
 
   const greetFunction = person.greet;
   greetFunction();        // "Hi, I am undefined"  → this = global! ❌
@@ -288,13 +288,13 @@ TERE CODE SE (prototypalInheritance.js):
     console.log(`Hello, my name is ${this.name}`);
   };
 
-  let hitesh = new Person("hitesh");
-  hitesh.greet();   // "Hello, my name is hitesh"
+  let Rohit = new Person("Rohit");
+  Rohit.greet();   // "Hello, my name is Rohit"
 
 PROTOTYPE CHAIN:
-  hitesh.greet() dhundha kaise?
-  1. hitesh object mein dekha → nahi mila
-  2. hitesh.__proto__ (Person.prototype) mein dekha → MILA! greet hai yahaan!
+  Rohit.greet() dhundha kaise?
+  1. Rohit object mein dekha → nahi mila
+  2. Rohit.__proto__ (Person.prototype) mein dekha → MILA! greet hai yahaan!
   3. Person.prototype.__proto__ (Object.prototype) mein dekha
   4. null pe aaya → chain end
 

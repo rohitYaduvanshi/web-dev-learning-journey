@@ -1,5 +1,5 @@
 const person = {
-  name: "Hitesh",
+  name: "Rohit",
   greet() {
     console.log(`Hi, I am ${this.name}`);
   },

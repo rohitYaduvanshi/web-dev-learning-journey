@@ -23,7 +23,7 @@ Sab files:  c:\Users\ROHIT\Downloads\code+files\MY_REVISION_NOTES\
 ║  04      ║  04_JS_Arrays_and_Loops.txt            ║  Arrays, map/filter/loop ║
 ║  05      ║  05_JS_Functions.txt                   ║  Arrow, HOF, Scope, IIFE ║
 ║  06      ║  06_JS_OOP_Classes.txt                 ║  OOP 4 pillars, Class    ║
-║  07      ║  07_JS_DOM_Manipulation.txt            ║  DOM, Events, Delegation ║
+║  07      ║  07_JS_DOM_Manipulation.txt            ║  DOM/BOM, line-by-line   ║
 ║  08      ║  08_JS_Advanced_Closures_Async.txt     ║  Closure, Async, Modules ║
 ║  09      ║  09_NodeJS_Server_FileSystem.txt       ║  HTTP, fs, EventEmitter  ║
 ║  10      ║  10_JS_Projects_Analysis.txt           ║  5 projects ka analysis  ║
@@ -31,6 +31,7 @@ Sab files:  c:\Users\ROHIT\Downloads\code+files\MY_REVISION_NOTES\
 ║  12      ║  12_CSS_Complete.txt                   ║  Selectors, Box, Flex    ║
 ║  13      ║  13_HTML_Complete.txt                  ║  HTML tags, Forms, Sem.  ║
 ║  14      ║  14_CSS_Responsive_Grid_Navbar.txt     ║  Responsive, Grid, Nav   ║
+║  15      ║  15_JS_Exception_Handling.txt          ║  try/catch, throw, Error ║
 ╚══════════╩════════════════════════════════════════╩══════════════════════════╝
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -62,8 +63,9 @@ STAGE 3 - JAVASCRIPT FOUNDATION
   ✅ Loops              → while, do-while, for, for-of, for-in
   ✅ Functions          → Declaration, Arrow, HOF, Closures
   ✅ OOP               → Classes, 4 pillars, Prototypes
-  ✅ DOM Manipulation   → Select, Modify, Events, Delegation
+  ✅ DOM Manipulation   → Select, Modify, Events, Delegation, BOM
   ✅ Advanced JS        → Async/Await, Promises, Modules
+  ✅ Exception Handling → try/catch/finally, throw, Custom Errors
 
 STAGE 4 - JS PROJECTS (5 projects build kiye!)
   ✅ Todo App           → localStorage, CRUD
@@ -142,7 +144,7 @@ CSS:
   c:\Users\ROHIT\Downloads\code+files\css\              (9 folders)
 
 JS Foundation:
-  c:\Users\ROHIT\Downloads\code+files\jsFoundation\     (9 parts)
+  c:\Users\ROHIT\Downloads\code+files\jsFoundation\     (10 parts)
   Part 1: Basics (variables, datatypes, operators)
   Part 2: Primitives, Non-primitives
   Part 3: Conditions/Challenges
@@ -150,8 +152,9 @@ JS Foundation:
   Part 5: Functions
   Part 6: OOP (constructors, oop-master, prototypes)
   Part 7: Basic DOM
-  Part 8: Advanced DOM + Events
+  Part 8: DOM & BOM + dom-master-guide.html / .js (Line-by-line guide)
   Part 9: Advanced (async, closures, modules, generators)
+  Part 10: Exception Handling (try/catch, finally, throw, Custom Errors)
 
 JS Projects:
   c:\Users\ROHIT\Downloads\code+files\js-projects\      (6 projects)

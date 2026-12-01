@@ -6,5 +6,5 @@ Person.prototype.greet = function () {
   console.log(`Hello, my name is ${this.name}`);
 };
 
-let hitesh = new Person("hitesh");
-hitesh.greet();
+let Rohit = new Person("Rohit");
+Rohit.greet();
